@@ -2,7 +2,7 @@
 
 Tickets: one entry each, newest first within a section.  Format:
 
-    - NAME (who asked, date) - STATE: the problem; what is known; the plan.
+    - NAME (date) - STATE: the problem; what is known; the plan.
       Updates appended with dates; when done, the commit and how it was
       verified (emulator / hardware).
 
@@ -44,7 +44,7 @@ written; "Was" gives the state it had at its last update.
 
 ## Closed 2026-12-25 (were open)
 
-- LOGO GARBLED, TUNE TOO FAST; CREDITS' PAD SCRATCHY (ASiC, 2026-12-23) - DONE (closed 2026-12-25). Was LOGO FIXED in the working copy (wtC by18), the pad
+- LOGO GARBLED, TUNE TOO FAST; CREDITS' PAD SCRATCHY (2026-12-23) - DONE (closed 2026-12-25). Was LOGO FIXED in the working copy (wtC by18), the pad
   being checked: in AceDL the logo's frames lost their sync at its first frame (`lgo` two lines early): in the floor's last frame
   channels 0 and 2 both raised an INT on line 298; AceDL served channel 2's ~9 us later, inside the logo's ltr, and kept the Z80's
   request after ltr cleared both flags, so ltr's EI took it at once (FINDINGS A10).  Broken in AceDL since 12-20 at least, at 64
@@ -59,7 +59,7 @@ written; "Was" gives the state it had at its last update.
   Suite on by18: every test VERIFIED but `[credits]` (K7/K8, line for line as by10), `[opening]` (K8's line at 43) and
   `[samecart]` (2 single frames, a colour change a line apart; the rest after the hand-over, as expected).
 
-- ROTOZOOM BASS: LOUD START, THEN BARELY HEARD (ASiC, 2026-12-21) - DONE (closed 2026-12-25). Was FIXED (2026-12-21), music: disk 2's golden creature: channel A's
+- ROTOZOOM BASS: LOUD START, THEN BARELY HEARD (2026-12-21) - DONE (closed 2026-12-25). Was FIXED (2026-12-21), music: disk 2's golden creature: channel A's
   bass came in abruptly, very loud for about a second (7.8 s into the part), then barely heard (9 s on); heard on the GX4000 and
   in AceDL.  Cause: subtune 3 (poc/sid2ay) played the bass as a plain square swelling from volume 2 to 8 (ticks 6756 to 7150),
   then 40 frames as the full-scale "buzz" (the AY's envelope alone, ticks 7151 to 7190), then from the plain section
@@ -68,24 +68,24 @@ written; "Was" gives the state it had at its last update.
   the low band at 8.0 to 8.7 s from 0.083 to 0.034, the same as the plain bass around it; nothing else in the part changed.
   `[d2music]` to tick 9300 on the new build.
 
-- DISK 1 CHECKS DIVERGE IN FOUR SCENES (Claude, 2026-12-21) - DONE (closed 2026-12-25). Was PARTLY FIXED 2026-12-22 (single-cart working copy): `[part1]`
+- DISK 1 CHECKS DIVERGE IN FOUR SCENES (2026-12-21) - DONE (closed 2026-12-25). Was PARTLY FIXED 2026-12-22 (single-cart working copy): `[part1]`
   and `[ending]` verified (the intro kernel's colour passes run from the interrupt's RAM copy, only the frame part switches the
   lower ROM; letters.asm's pages carry frame+5).  OPEN: `[cog]` (now ticks 9598, 9618, 9646, 9654) and `[theend]`: THE END lies
   exactly 8 lines (one character row) lower than the model from its fall on (CRTC R7 35, R12/13 0x3000, split 34 and soft scroll 5
   as theend.asm means them; as if the scroll did not apply after the split): to check against AceDL, then fix the side that is wrong.
 
-- SINGLE CART, DISK 2 (Claude, 2026-12-22) - DONE (closed 2026-12-25). Was working copy, every disk 2 check verified but `[credits]` (konCePCja K7, K8 only:
+- SINGLE CART, DISK 2 (2026-12-22) - DONE (closed 2026-12-25). Was working copy, every disk 2 check verified but `[credits]` (konCePCja K7, K8 only:
   AceDL right): SINEDOTS's heights delta-coded, unpacked in idle time; the tune's block switched once a call (none in block 0:
   the floor's heaviest frames had 7 us to spare); the credits' interrupts give the tune's extra-bank reads the ASIC page out;
   the logo rebuilds channel C's lists (the stars' and cube's stack lay on them: the credits' drum at 13057).  Next: 6 pages in G3.
 
-- MUSIC CREDITS NOT CENTRED (ASiC, 2026-12-21) - DONE (closed 2026-12-25). Was OPEN, cosmetic: the music author's credits screen (disk 1, `poc/intro`: the
+- MUSIC CREDITS NOT CENTRED (2026-12-21) - DONE (closed 2026-12-25). Was OPEN, cosmetic: the music author's credits screen (disk 1, `poc/intro`: the
   original's music credit with FANTA, the SID tune's, and TARGHAN, part 2's AY tune's, added under it, `earth.py`) is not centred
   across or down.  To do: find which intro credit it is and its ticks, measure the text block's box against the screen's
   centre (and against the recording, `cache/ref/desert-dream-amiga.mkv`, for where the original has it), centre the block in X
   and Y (the added names included), keep `tools/test_intro.py` verified.
 
-- THE DISCS DO NOT MERGE INTO THE MEDAL (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was OPEN: disk 1's part 2, the coloured discs' scene (SCENES.md, 7844 to
+- THE DISCS DO NOT MERGE INTO THE MEDAL (2026-12-19) - DONE (closed 2026-12-25). Was OPEN: disk 1's part 2, the coloured discs' scene (SCENES.md, 7844 to
   8866, before the medal): the discs come close but the screen flashes before they merge into the medal, as they do in the original.
   To do: compare the scene's last frames with the recording (`cache/ref/desert-dream-amiga.mkv`, about 8780 to 8866), find whether
   the discs' path ends early or the flash comes early, and fix that.
@@ -96,7 +96,7 @@ written; "Was" gives the state it had at its last update.
   on one line broke the frame's interrupts: the clock lost 3 ticks).  A small black lens stays where all five overlap (five
   discs on 16 pens: that overlap is pen 0).  `[discs]` VERIFIED (one frame late: 22 pictures, 14 before), `[medal]` VERIFIED.
 
-- DISK 2'S OPENING: THE DISK'S SHUTTER (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was PORTED ALONE 2026-12-21, to join disk 2 with the single cart.
+- DISK 2'S OPENING: THE DISK'S SHUTTER (2026-12-19) - DONE (closed 2026-12-25). Was PORTED ALONE 2026-12-21, to join disk 2 with the single cart.
   Timed from `cache/work/disk2/disk2.mkv` (our choice; tick = 54 + (seconds - 8.6) x 50, about a frame either way;
   `poc/opening/measure.py` -> `rects.txt`, not in this repository): disk 1's last picture from tick -92; the new label and shutter at -42
   (`poc/opening/art.py`: disk 1's picture with the recording's changed points, 740 of 27040 points off); the grey rectangle
@@ -115,7 +115,7 @@ written; "Was" gives the state it had at its last update.
   `[opening]` every frame as the model, one konCePCja-only line past the right edge at tick 43 (FINDINGS K8); AceDL every
   frame right.  The other way, if the bounce is wanted back: keep it and fix bands() so the left edge follows too.
 
-- ZOOM SCROLLER BY SPLIT RASTERS (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was OPEN: can the "Welcome" text zoom (`poc/zoom`, disk 1's part 2) run faster
+- ZOOM SCROLLER BY SPLIT RASTERS (2026-12-19) - DONE (closed 2026-12-25). Was OPEN: can the "Welcome" text zoom (`poc/zoom`, disk 1's part 2) run faster
   with the CRTC/ASIC splits?  Now: letters up to 55 lines high are drawn whole, line by line (PUSH), 17 to 21 pictures a second
   (`tools/test_zoom.py`); above 55 only their 8 different lines are drawn and the ASIC's split repeats them (up to 33 raster
   interrupts a frame).  The plan: draw only the 8 lines at every size and repeat them by the screen (split rasters, or the
@@ -123,12 +123,12 @@ written; "Was" gives the state it had at its last update.
   a few lines apart; the split's timing, HW-79/SPLIT-TIMING.md), aiming at an even 25.  If it gets faster, the board's text
   "9 TO 11 FPS" is unaffected (it is the board's rate), but the zoom's own README and SCENES.md rate change.
 
-- CREATURE ROTOZOOM FASTER (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was OPEN: we asked whether the rotozoom (`poc/creature`, 16.7 a second) can be
+- CREATURE ROTOZOOM FASTER (2026-12-19) - DONE (closed 2026-12-25). Was OPEN: we asked whether the rotozoom (`poc/creature`, 16.7 a second) can be
   sped up with the CRTC's split rasters.  The CRTC is already fully used (rows repeated by R12/R13 line-by-line frames, the
   reflection re-shown); what is left is 1953 texel fetches at ~16 us.  The plan: per-picture precomputed whole-texel offsets
   (~10-11 us a texel) for 25 a second, some cells a texel off the model; measure in konCePCja, review the PoC together, then decide.
 
-- RAINBOW CUBE'S FIRST-FRAME SEAM (Claude, 2026-12-17) - DONE (closed 2026-12-25). Was DECIDED (2026-12-17: we went with option 1, to push forward):
+- RAINBOW CUBE'S FIRST-FRAME SEAM (2026-12-17) - DONE (closed 2026-12-25). Was DECIDED (2026-12-17: we went with option 1, to push forward):
   at a picture every 4 frames the CPU is full (making ~2 frames, writing ~2, with the stars and the ramp), so the writer falls behind
   the beam on a picture's first frame: from about row 35 down the last picture's shape shows for that frame (from tick ~3890, while
   the cube is large; worst at 3962).  Accepted for now.  If it shows on the PicoGX: ~20 ms a picture more speed (the ramp's handlers
@@ -146,7 +146,7 @@ written; "Was" gives the state it had at its last update.
   showed a frame early, 133 frames in the wake tier); now 6 such frames and 194 of the accepted first-frame seam, the checks in
   the wake tier (FINDINGS K4).
 
-- BARS' TRANSITION OFF THE TUNE (ASiC, 2026-12-17) - DONE (closed 2026-12-25). Was FIXED 2026-12-19: "the bar transition sequence is a few ms out of sync with the music"
+- BARS' TRANSITION OFF THE TUNE (2026-12-17) - DONE (closed 2026-12-25). Was FIXED 2026-12-19: "the bar transition sequence is a few ms out of sync with the music"
   (`welcome.xpr`, disk 2's bars and their change to the next part).  Cause: the whole of subtune 3, not the bars.  The pictures follow the
   module (disk 2's ticks are its frames), but the cart played the SID's frames from tick 0, and the SID sounds each note 9 frames after
   the module (14 from its second part, frame 9227): the music was 180 ms behind every disk 2 picture (the module's drop at 2348, the
@@ -156,7 +156,7 @@ written; "Was" gives the state it had at its last update.
   at the end of picture t's frame, every tick (no frame skipped or doubled), the drop at 2348, the white at 2352 and black at 2367
   (AceDL's screens, konCePCja's test_wipe) as the original.
 
-- DISK 2'S BARS (ASiC, 2026-12-15; we agreed to go ahead with them) - DONE (closed 2026-12-25). Was IN PROGRESS (HW-146, HW-147 pending): the runs of
+- DISK 2'S BARS (2026-12-15; we agreed to go ahead with them) - DONE (closed 2026-12-25). Was IN PROGRESS (HW-146, HW-147 pending): the runs of
   lines (`poc/bars/runs.py`) shown by the line-by-line rows (`bars.asm`, in `welcome.xpr`).  Found on the way: konCePCja's sound DMA takes
   the bus from the CPU on the lines a channel reads, and the SID voice reads on lines that change with the note, so a loop timed by
   counting drifted (seams anywhere in a line, 0 to 67 lines a frame).  Now DMA channel 2 raises an INT on each line (IM 2) and each
@@ -171,19 +171,19 @@ written; "Was" gives the state it had at its last update.
   Also fixed: the crash after the bars (the drums' DCSR write stopped channel 2).  With 0036, `tools/test_bars.py` fails from tick 1244
   (the drums): line 256 and half of 257 still show the picture (the end of the frame's CRTC writes late), HW-143's cause.
 
-- ROOM FOR DISK 2 (Claude, 2026-12-15) - DONE (closed 2026-12-25). Was OPEN: the 1.5 MB cart (part 1 and part 2 now) has 22 empty pages (16 to 31, 48 to 52, 63) and
+- ROOM FOR DISK 2 (2026-12-15) - DONE (closed 2026-12-25). Was OPEN: the 1.5 MB cart (part 1 and part 2 now) has 22 empty pages (16 to 31, 48 to 52, 63) and
   about 159 KB at page ends.  `welcome.xpr` alone takes 24 pages: the tune (subtune 3) 10, 148 KB, and the scroller's strip 13, 182 KB.
   Packed: the tune 28 KB with zlib (17 lzma), the strip 38 KB (34; zxpack about 10 KB of each 32 KB).  The bars' runs: 79 KB, 5 pages, as
   they are used (5 bytes a run), 23 to 37 KB packed; the colours' sequences 5 KB.  So disk 2 fits only packed: the strip unpacked a column ahead (one every
   4 frames), the tune likewise, the bars' runs in blocks.  Plan: decide together before the bars' data is laid out.
 
-- [part1]'S MELON CHECK FLAKY (Claude, 2026-12-15) - DONE (closed 2026-12-25). Was OPEN: on the same build it passed (the full run) and then failed three times, each time a
+- [part1]'S MELON CHECK FLAKY (2026-12-15) - DONE (closed 2026-12-25). Was OPEN: on the same build it passed (the full run) and then failed three times, each time a
   pixel or two of the melon's or the far ship's sprites one colour step off (the melon's green for a mixed pen from 8204 on; the far ship's grey 0x555
   for 0x666 at 8811 to 8829), with the old blast too.  The pixels are right; a sprite pen's colour comes a frame off.  Likely: konCePCja runs on between
   the test's commands, so a screenshot is a frame away from what the model expects.  Plan: check how kcrun steps; allow a step of colour a frame
   either side, as the test does for the pictures.
 
-- BALL'S TRIANGLE (ASiC, 2026-12-15) - DONE (closed 2026-12-25). Was OPEN: in the ball scene a triangle outline around the disc flashes twice, two times, in time with the tune, before the
+- BALL'S TRIANGLE (2026-12-15) - DONE (closed 2026-12-25). Was OPEN: in the ball scene a triangle outline around the disc flashes twice, two times, in time with the tune, before the
   lines grow.  Found: it is the original's (the recording: magenta, 474.04 and 474.28 s, then 477.88 and 478.12 s, 3 of its frames each, i.e. ticks about
   9982 and 9994, 10174 and 10186, 6 ticks on each); our ball never draws it (konCePCja shows none at those ticks).  Its shape, in the window's points
   (MX, MY = 144, 104): apex (143.5, -23.5), base 174 from 15.75 to 271.25; the disc touches it inside.  The apex is 23.5 lines above our window: the
@@ -202,10 +202,10 @@ written; "Was" gives the state it had at its last update.
   room, `blgen` (run once at the start) went to the triangle's page.  The point is about 4 lines above konCePCja's picture, 40 above the
   normal screen's top; in the original 12 lines below its picture's top: our whole scene sits about 15 lines higher.  HW-141.
 
-- MUSIC UNDER THE VOICES (ASiC, 2026-12-14) - DONE (closed 2026-12-25). Was TO BE HEARD (HW-117): now that they are in the centre, channels A and C need not be muted.  `build/voices.cpr`
+- MUSIC UNDER THE VOICES (2026-12-14) - DONE (closed 2026-12-25). Was TO BE HEARD (HW-117): now that they are in the centre, channels A and C need not be muted.  `build/voices.cpr`
   (`tools/build_vector.sh voices`): SOFT, MED, FULL.  Under the first REVOLUTION the module has four slow rows; there the bass goes round (gen.py, ON).
 
-- "SID VOICE" (ASiC, 2026-12-14) - DECIDED: on subtune 1's melody, in the demo (HW-116: "much better than plain PSG").  Also on subtune 3's, with the buzzing bass (HW-118 pending).
+- "SID VOICE" (2026-12-14) - DECIDED: on subtune 1's melody, in the demo (HW-116: "much better than plain PSG").  Also on subtune 3's, with the buzzing bass (HW-118 pending).
   How it came about: first on the bass, 2026-12-14, heard: nice, but hardly noticed on the bass; now on the main melody
   with the C64's own widths, 15 to 71 % (HW-116).  In the emulator the pitch is exact, as loud as the plain one, 0.12 ms a frame more.  A second voice (melody and bass) is
   possible: the DMA has a channel left, about 0.1 ms more.  What follows is about the bass: the Atari ST's
@@ -219,12 +219,12 @@ written; "Was" gives the state it had at its last update.
 
 ## Closed 2026-12-25 (were in progress)
 
-- PART 2'S TUNE (ASiC, 2026-12-13) - DONE (closed 2026-12-25). Was BUILT, to be heard on the GX4000 (HW-84): Checknobankh on the AY alone (the version with
+- PART 2'S TUNE (2026-12-13) - DONE (closed 2026-12-25). Was BUILT, to be heard on the GX4000 (HW-84): Checknobankh on the AY alone (the version with
   sampled drums is dropped), put into the module's order and time (`poc/music/gen.py part2`, REMIX), since the scenes keep the
   Amiga's time.  What the module says comes as samples: "HUMANOID" at ticks 3370 and 7819, "REVOLUTION" at 6453 and 12591.  The AY
   file had a piece of the tune's loop at its end (from frame 11640): cut.  The module ends at 12844.  That sample 5 is "HUMANOID"
   is inferred, nobody has confirmed it by ear yet.
-- SID2AY (ASiC, 2026-12-12) - DONE (closed 2026-12-25). Was IN PROGRESS (subtune 3 first): a SID > AY converter for subtunes 1 and 3 of
+- SID2AY (2026-12-12) - DONE (closed 2026-12-25). Was IN PROGRESS (subtune 3 first): a SID > AY converter for subtunes 1 and 3 of
   `Desert_Dream.sid` (Fanta, 2007; not in this repository), the C64 conversion of the Amiga
   modules; samples from the modules where the AY falls short.  Known so far,
   with `poc/sid2ay/sidlog.py` (runs the C64 player, logs the SID a frame):
