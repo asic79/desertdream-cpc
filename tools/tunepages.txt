@@ -1,0 +1,7 @@
+# the pages of part 1's tune each block keeps: block, pages; "final": the final cart's, without the pad's skips (FINAL=1 tools/build_part1.sh; tools/test_tunepages.py --write)
+0 12 13 14 19 20
+1 12 13 14
+2 14 16 17 18
+final 0 12 19 20
+final 1 13 14
+final 2 14 16 17 18

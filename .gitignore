@@ -1,0 +1,24 @@
+build/
+cache/
+.venv/
+tools/emu/
+tools/prefix/
+tools/sjasmplus
+__pycache__/
+*.pyc
+amiga/
+# phone photos as taken carry the place (GPS): commit a copy without metadata
+test/**/PXL_*
+test/hw-92/
+# the original's and the music conversions' data stay out of this repository (MISSING.md)
+release/
+test/
+poc/**/*.bin
+poc/**/*.png
+poc/**/*.jpg
+poc/**/*.txt
+*.xpr
+*.cpr
+*.ym
+*.mod
+*.sid
