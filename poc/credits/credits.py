@@ -78,7 +78,7 @@ def xtables():
     off, wid = dict(off), dict(wid)
     off[0x69], wid[0x69] = 2 * len(font[0]), 5
     assert not any(lines[ADD_AT - 3 + 1:])                # (91 to the end empty)
-    lines = lines[:ADD_AT] + [b"CONVERSION BY ASiC", b"WITH ASSISTANCE FROM", PIC] + lines[ADD_AT:]   # (ASiC, 2026-12-24)
+    lines = lines[:ADD_AT] + [b"CONVERSION BY ASiC", b"WITH ASSISTANCE FROM", PIC] + lines[ADD_AT:]   # (reworded 2026-12-24)
     return lines, (np.array(f, np.uint32) if np is not None else f), off, wid
 
 

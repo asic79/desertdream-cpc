@@ -22,7 +22,7 @@ edge at 226: frames 5 and 65), its 1056 frames end at 1217; the bars (`poc/bars`
 
 ## On the Plus (`welcome.asm`, build: `tools/build_welcome.sh` -> `build/welcome.xpr`, check: `tools/test_welcome.py`)
 
-- Mode 0, all the colours (ASiC's choice, 2026-12-15, `cache/work/disk2/scroll-options2.png`): a pixel for two of the original's
+- Mode 0, all the colours (our choice, 2026-12-15, `cache/work/disk2/scroll-options2.png`): a pixel for two of the original's
   (of a pair, the thin light line of pen 1 wins, else the left one).  Mode 1 would have had to join two of the five lit colours in half
   the frames, and the lighting went flat; an earlier choice of mode 1 (0x578 as 0x467) was made on one frame's colours, before it was
   known that they change.

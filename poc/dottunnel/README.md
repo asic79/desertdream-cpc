@@ -13,7 +13,7 @@ Checked: the drawn and shown screens of three states equal the model's draws, an
 
 ## On the Plus (welcome.xpr, from tick 5960)
 
-ASiC's choice (2026-12-19): every 3rd ring and every 2nd dot, about 870 bytes of dots a picture, a picture every 3
+Our choice (2026-12-19): every 3rd ring and every 2nd dot, about 870 bytes of dots a picture, a picture every 3
 frames (16.7 a second; every 2nd ring took ~55 ms, so every 4 frames: `TRSTEP` and `TPER` set them), mode 1 full size
 (the balls' screen, 88 bytes x 256 lines).  Pen 1 the far plane, 2 the middle, 3 the near (drawn far first, the
 middle's clearing the far's bit).  `tgen.py` writes everything:
@@ -36,7 +36,7 @@ Measured in konCePCja (the emulator's timers) with every 2nd ring: a picture too
 before 9, row 23 3.5, the list 2 to 3, the tune's interrupts the rest), up to 60, so every 3 frames fell behind.  Every
 3rd ring keeps up with every 3 frames.  `tools/test_dottunnel.py`: every frame from 5960 to 6745 as tgen.py's pictures, none late.
 
-## The flashes on the drums (ASiC, 2026-12-20)
+## The flashes on the drums (2026-12-20)
 
 The original's white flash comes every 48 frames from its own counter (the recording `disk2.mkv` agrees with the model to 2 to
 4 frames), so it drifts across the tune's drums (52 and 34 frames apart, 21 twice).  On the Plus it starts at each drum hit:

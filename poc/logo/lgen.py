@@ -1,5 +1,5 @@
 """lgen.py: disk 2's KEFRENS logo on the Plus (lpart.inc): mode 0, the original's picture (logo.py) with 16 pens of which one
-changes before each line, and 16 hardware sprites over the snake's head at the original's pixels (ASiC's choice,
+changes before each line, and 16 hardware sprites over the snake's head at the original's pixels (our choice,
 2026-12-20).  Every colour is one of the original's 31 (a pen holds an index; each frame's colours come from its palette).
 
     python3 poc/logo/lgen.py --art   ->  lart.txt (the pens of each line, the sprites' colours: numpy, once)
@@ -352,7 +352,7 @@ def asicw(c):
 
 def frames():
     """each frame's (palette, shift): logo.frames(), the shift by whole mode 0 pixels (2 of the original's, every second step).
-    The GX4000 showed garbage from the slide's first step with the half pixels (soft scroll 2, 6, 10, 14 in mode 0; ASiC,
+    The GX4000 showed garbage from the slide's first step with the half pixels (soft scroll 2, 6, 10, 14 in mode 0;
     2026-12-24, on the OSSC, whose mode 2 is sharp); both emulators show those clean, and no other scene scrolls mode 0 by them."""
     return [(p, sh & ~1) for p, sh in L.frames()]
 

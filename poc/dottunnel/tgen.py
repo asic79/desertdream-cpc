@@ -1,6 +1,6 @@
 """tgen.py OUT: the dot tunnel on the Plus (tunnel.py's model): its pictures, the rings' code, the line tables, the colours.
 
-ASiC's choice (2026-12-19): every 2nd dot of the original's; every 2nd ring took ~55 ms a picture (a picture every 4
+Our choice (2026-12-19): every 2nd dot of the original's; every 2nd ring took ~55 ms a picture (a picture every 4
 frames), so every RSTEP = 3rd ring, a picture every PER = 3 frames (TRSTEP=, TPER= to try others).
 Mode 1, the balls' screens (88 bytes x 256 lines, the Amiga's lines 12 to 267, x + 16): pen 1 the far plane, 2 the middle,
 3 the near (the near's over the others: far rings first, the middle's clear the far's bit).

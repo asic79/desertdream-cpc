@@ -24,9 +24,9 @@
   the colours by the tick, the screen, the tune).  `tools/test_balls.py`: every frame from 4844 to 5139 as the model, the border too.
 - The balls (from tick 5139, the recording's fit: model frame k at 5139 + k): drawn by the Z80 into two mode-0 screens.  The
   Amiga's way (a row a line) cannot show two balls on one line here.  Full size measured too slow (about 95 ms a picture: the
-  balls are mostly wider than the 320-pixel window, and clipped lines need the slow copy); ASiC's choice (2026-12-17): the
+  balls are mostly wider than the 320-pixel window, and clipped lines need the slow copy); our choice (2026-12-17): the
   balls at 75% (positions and radii about the centre, line 140), a picture every 5 frames (10 a second); 75% measured too slow
-  as well, so 65% (ASiC, 2026-12-18).
+  as well, so 65% (our choice, 2026-12-18).
   - `bgen.py`: the model (what the screen shows each frame) and the data.  Block 2's pages 12 and 13: each ball's chords as code
     (`ld bc,nn; push bc` from the right, `jp (iy)`; the centre on either pixel of a byte; an odd chord's first byte empty), 14:
     each radius's chords, a line each, 15: each picture's balls and list's place, the colours a frame.  Blocks 0 and 1, pages

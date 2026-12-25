@@ -1,7 +1,7 @@
 ; disk 2's opening's scene (opening.asm alone; welcome.asm with OPJOIN: in the RAM from OBASE, copied by ojoin)
 ostart:
         di
-; a black hold in disk 2's screen before its first picture: ASiC's OSSC takes 1 to 2 s to take a new screen shape (disk 1's
+; a black hold in disk 2's screen before its first picture: our OSSC takes 1 to 2 s to take a new screen shape (disk 1's
 ; last to disk 2's), and missed half of the shutter (their report, 2026-12-23).  D2HOLD frames, by the PPI's VSYNC bit
         ifndef D2HOLD
         define D2HOLD 125

@@ -103,7 +103,7 @@ def rects():
     full = None                                         # once the whole screen, the whole screen: the capture's boxes then jump in
     for t in range(RECT, END):                          # and out a few pixels every other tick (24.8 frames a second of FS-UAE's);
         box, colour = out[t]                            # at 25 pictures a second the sides flickered, bands left and right (the
-        if full:                                        # ASiC's report, 2026-12-23).  The colours as they were
+        if full:                                        # our report, 2026-12-23).  The colours as they were
             out[t] = full, colour
         elif box[0] <= 1 and box[1] == W and box[2] == 0 and box[3] == H:
             full = box

@@ -223,7 +223,7 @@ rcomp:  ld a,(rbuf)
         inc (hl)
         jr nz,1F                        ; (a byte: at 256 pictures back to 1, every entry's stamp cleared; else an edge last
         inc (hl)                        ; cached 256 pictures before, or never (0), passed as this picture's: picture 224,
-        ld hl,redge                     ; tick 4642, came out empty, ASiC saw it, 2026-12-20)
+        ld hl,redge                     ; tick 4642, came out empty, we saw it, 2026-12-20)
         ld b,12
         xor a
 2:      ld (hl),a

@@ -9,10 +9,10 @@ Tickets: one entry each, newest first within a section.  Format:
 STATE: OPEN, IN PROGRESS, FIXED IN THE EMULATOR (HW-n pending), DONE,
 DECIDED, PARKED.
 
-**Every ticket is closed (ASiC, 2026-12-25): the demo plays end to end on the GX4000.**  Each entry keeps its history as
+**Every ticket is closed (2026-12-25): the demo plays end to end on the GX4000.**  Each entry keeps its history as
 written; "Was" gives the state it had at its last update.
 
-## OSSC: DISK 2'S START, THE FLOOR, THE SWITCH TO THE CREDITS (ASiC's hardware run, 2026-12-23) -- fixed in by23; closed 2026-12-25
+## OSSC: DISK 2'S START, THE FLOOR, THE SWITCH TO THE CREDITS (our hardware run, 2026-12-23) -- fixed in by23; closed 2026-12-25
 - Disk 2 starts with 2.5 s of black in its own screen (oscene.inc ostart: D2HOLD 125 frames by the PPI's VSYNC bit), so the
   OSSC has locked before the shutter.  Opening 143/143 and hand-over VERIFIED (by22).
 - konCePCja showed every frame 312 lines; AceDL's Lines: (its status bar, recorded at 50 fps: cache/work/ossc) showed 313/311
@@ -20,15 +20,15 @@ written; "Was" gives the state it had at its last update.
   R4 33 ~6 us before line 265's end, 3-6 us late when the DMA took the bus (now 9 us earlier); the credits' first PRI 48
   written at A's line ~100 (now 144, crha1 puts 48 back).  by23: AceDL no odd frame in disk 2 to the credits; [floor],
   [logo], [d2music] VERIFIED, [credits] as by21.
-- The final cart reads no joystick (ASiC, 2026-12-24): FINAL builds' pad is a bare ret (music.inc), disk 1's kernel skips the
+- The final cart reads no joystick (our choice, 2026-12-24): FINAL builds' pad is a bare ret (music.inc), disk 1's kernel skips the
   call; the jump code stays for the tests, which write pad_new.  by24b; full suite run24.sh: every test VERIFIED but [credits]
   (as by21: K7/K8), [opening] (K8's tick 43) and [samecart] (only clock 4326's band, then disk 1 alone restarting).
   [picture] first DIVERGED: a race in the test (its write of pad_new between theend's read and clear); press() steps past it.
-- The credits' addition reworded (ASiC, 2026-12-24): "CONVERSION BY ASiC", "WITH ASSISTANCE FROM", then the picture
+- The credits' addition reworded (2026-12-24): "CONVERSION BY ASiC", "WITH ASSISTANCE FROM", then the picture
   (credits.py xtables).  by25: [credits] as before (K7's lines 20 steps later, one more text line); AceDL screen checked.
-- ASiC's hardware run (2026-12-24): the demo plays end to end; the OSSC still lost sync once in the floor and at the
+- Our hardware run (2026-12-24): the demo plays end to end; the OSSC still lost sync once in the floor and at the
   logo-to-credits switch.  Which cart they ran (before or after by23's fixes): asked.
-- by25 (md5 d9e14c7d8a87dd07f223b9ac2f3f2fd7) on ASiC's GX4000 (2026-12-24): the whole demo end to end, every reported
+- by25 (md5 d9e14c7d8a87dd07f223b9ac2f3f2fd7) on our GX4000 (2026-12-24): the whole demo end to end, every reported
   fault cleared (the OSSC keeps sync in the floor and at the credits, the shutter seen whole, the pad clean, the new text).
 - Checks on konCePCja from the fork's master (upstream 6726428 + PRs #255-#265, 2026-12-24).  Release cart (not in this repository): desert-dream.xpr
   (RELEASE=1 tools/build_cart.sh), md5 91389b9f303ea46cb9943be3e571d207: by25 plus the SINEDOTS fix and the logo's whole-pixel slide below (on
@@ -38,9 +38,9 @@ written; "Was" gives the state it had at its last update.
   K15).  Fixed: surface 0's heights stored unpacked in D2B1 page 18 (sgen.py swave1r.bin, cart page 0:27) and copied at the
   set-up; picture 0 made at tick 9250; test_sinedots VERIFIED, every picture in time.  xprpages.py moved from rc1 to poc/cart.
   [dottunnel]: tunnel.py read the tune's hits from build/, not the build under test; fixed (the cart unchanged).
-- The KEFRENS logo's fade-out: garbage on the GX4000 from the slide's first step (ASiC, OSSC + OLED; mode 2 sharp there), clean
+- The KEFRENS logo's fade-out: garbage on the GX4000 from the slide's first step (OSSC + OLED; mode 2 sharp there), clean
   in both emulators.  Its slide was the only mode 0 soft scroll by half pixels (2, 6, 10, 14): now whole mode 0 pixels, 2 of the
-  original's every second step (lgen.frames; 23 bytes of the cart).  test_logo VERIFIED.  FINDINGS K16.  Confirmed on the GX4000 (ASiC, 2026-12-24): no garbage, the demo plays end to end perfect.
+  original's every second step (lgen.frames; 23 bytes of the cart).  test_logo VERIFIED.  FINDINGS K16.  Confirmed on the GX4000 (2026-12-24): no garbage, the demo plays end to end perfect.
 
 ## Closed 2026-12-25 (were open)
 
@@ -50,7 +50,7 @@ written; "Was" gives the state it had at its last update.
   request after ltr cleared both flags, so ltr's EI took it at once (FINDINGS A10).  Broken in AceDL since 12-20 at least, at 64
   and 128 KB, any speed; konCePCja never showed it.  Fix: channel 2 runs a twin list with a NOP for the INT (fpart.inc FDLIST + 6,
   written in the floor's setup).  AceDL: `lgo` on line 7 every frame, 19968 us apart; the logo and credits shown right.  The
-  credits' pad: FOUND (ASiC's ear: the glitch as the logo leaves).  The credits call the tune from their main loop, on line
+  credits' pad: FOUND (by ear: the glitch as the logo leaves).  The credits call the tune from their main loop, on line
   73 or 84 in turn: channel 0's sample lists (311 lines each) were restarted 11 lines early, then 11 late, every other frame (AceDL:
   the list at its 300th of 311 samples, then past its end): 25 times a second 11 samples lost, then 11 lines held.  Fix (by21):
   the credits' crha interrupt starts the list (music.inc's mstart, m_ext), line 50 every frame; AceDL: every list ends as the
@@ -97,7 +97,7 @@ written; "Was" gives the state it had at its last update.
   discs on 16 pens: that overlap is pen 0).  `[discs]` VERIFIED (one frame late: 22 pictures, 14 before), `[medal]` VERIFIED.
 
 - DISK 2'S OPENING: THE DISK'S SHUTTER (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was PORTED ALONE 2026-12-21, to join disk 2 with the single cart.
-  Timed from `cache/work/disk2/disk2.mkv` (ASiC's choice; tick = 54 + (seconds - 8.6) x 50, about a frame either way;
+  Timed from `cache/work/disk2/disk2.mkv` (our choice; tick = 54 + (seconds - 8.6) x 50, about a frame either way;
   `poc/opening/measure.py` -> `rects.txt`, not in this repository): disk 1's last picture from tick -92; the new label and shutter at -42
   (`poc/opening/art.py`: disk 1's picture with the recording's changed points, 740 of 27040 points off); the grey rectangle
   from its window at -30, the whole screen white, greys and purple by the bounce, WELCOME at 54.  `poc/opening/gen.py` models
@@ -108,7 +108,7 @@ written; "Was" gives the state it had at its last update.
   `tools/test_opening.py`: konCePCja every frame as the model, one a tick, VERIFIED; AceDL the same, 146 of 146
   (`cache/work/opening/acegrab.py`, `acecmp.py`).  To do with the single cart: the opening in disk 2's pages (5 pages of
   writes, 65 KB) and from theend's last frame; the tune's first 9 SID frames (0-8) are still not played (SIDLAG3).
-  2026-12-23, "ghost banding left and right of the zooming rectangle" (ASiC): both emulators draw the frames as the model, but
+  2026-12-23, "ghost banding left and right of the zooming rectangle": both emulators draw the frames as the model, but
   after the rectangle first fills the screen (tick 22) the capture's box jumps in and out a few pixels every other tick (the
   bounce), and the port's left black sprite never moved (bands(): max(0, l - 32) covers 0 to 31 for any l under 32), so only
   the right side flickered.  Working copy (by18): once full, the rectangle stays full (gen.py rects(), colours unchanged);
@@ -123,17 +123,17 @@ written; "Was" gives the state it had at its last update.
   a few lines apart; the split's timing, HW-79/SPLIT-TIMING.md), aiming at an even 25.  If it gets faster, the board's text
   "9 TO 11 FPS" is unaffected (it is the board's rate), but the zoom's own README and SCENES.md rate change.
 
-- CREATURE ROTOZOOM FASTER (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was OPEN: ASiC asked whether the rotozoom (`poc/creature`, 16.7 a second) can be
+- CREATURE ROTOZOOM FASTER (ASiC, 2026-12-19) - DONE (closed 2026-12-25). Was OPEN: we asked whether the rotozoom (`poc/creature`, 16.7 a second) can be
   sped up with the CRTC's split rasters.  The CRTC is already fully used (rows repeated by R12/R13 line-by-line frames, the
   reflection re-shown); what is left is 1953 texel fetches at ~16 us.  The plan: per-picture precomputed whole-texel offsets
-  (~10-11 us a texel) for 25 a second, some cells a texel off the model; measure in konCePCja, show ASiC (PoC), then decide.
+  (~10-11 us a texel) for 25 a second, some cells a texel off the model; measure in konCePCja, review the PoC together, then decide.
 
-- RAINBOW CUBE'S FIRST-FRAME SEAM (Claude, 2026-12-17) - DONE (closed 2026-12-25). Was DECIDED (ASiC, 2026-12-17: "go with option 1. We need to push forward"):
+- RAINBOW CUBE'S FIRST-FRAME SEAM (Claude, 2026-12-17) - DONE (closed 2026-12-25). Was DECIDED (2026-12-17: we went with option 1, to push forward):
   at a picture every 4 frames the CPU is full (making ~2 frames, writing ~2, with the stars and the ramp), so the writer falls behind
   the beam on a picture's first frame: from about row 35 down the last picture's shape shows for that frame (from tick ~3890, while
   the cube is large; worst at 3962).  Accepted for now.  If it shows on the PicoGX: ~20 ms a picture more speed (the ramp's handlers
   in RAM with their colours in the code; rcomp), or a picture every 5 frames.
-  Update 2026-12-21: DONE.  The specks (HW-155) needed a writer that keeps off a sprite on screen; ASiC asked for a third
+  Update 2026-12-21: DONE.  The specks (HW-155) needed a writer that keeps off a sprite on screen; we planned a third
   buffer and a faster writer (fallback: the stars off for the cube).  rcomp now makes a list of the changed runs (rdiff) and
   rwrite plays it below the grid in ~4 ms (poc/rainbow/README.md, "The writer"); no third buffer was needed.  Verified:
   test_rbwel 1098 of 1098 frames (no seam, no speck) on konCePCja with 0040; AceDL every cube frame as the model (the old build:
@@ -156,7 +156,7 @@ written; "Was" gives the state it had at its last update.
   at the end of picture t's frame, every tick (no frame skipped or doubled), the drop at 2348, the white at 2352 and black at 2367
   (AceDL's screens, konCePCja's test_wipe) as the original.
 
-- DISK 2'S BARS (ASiC, 2026-12-15: "proceed with the disk 2 bars") - DONE (closed 2026-12-25). Was IN PROGRESS (HW-146, HW-147 pending): the runs of
+- DISK 2'S BARS (ASiC, 2026-12-15; we agreed to go ahead with them) - DONE (closed 2026-12-25). Was IN PROGRESS (HW-146, HW-147 pending): the runs of
   lines (`poc/bars/runs.py`) shown by the line-by-line rows (`bars.asm`, in `welcome.xpr`).  Found on the way: konCePCja's sound DMA takes
   the bus from the CPU on the lines a channel reads, and the SID voice reads on lines that change with the note, so a loop timed by
   counting drifted (seams anywhere in a line, 0 to 67 lines a frame).  Now DMA channel 2 raises an INT on each line (IM 2) and each
@@ -175,7 +175,7 @@ written; "Was" gives the state it had at its last update.
   about 159 KB at page ends.  `welcome.xpr` alone takes 24 pages: the tune (subtune 3) 10, 148 KB, and the scroller's strip 13, 182 KB.
   Packed: the tune 28 KB with zlib (17 lzma), the strip 38 KB (34; zxpack about 10 KB of each 32 KB).  The bars' runs: 79 KB, 5 pages, as
   they are used (5 bytes a run), 23 to 37 KB packed; the colours' sequences 5 KB.  So disk 2 fits only packed: the strip unpacked a column ahead (one every
-  4 frames), the tune likewise, the bars' runs in blocks.  Plan: decide with ASiC before the bars' data is laid out.
+  4 frames), the tune likewise, the bars' runs in blocks.  Plan: decide together before the bars' data is laid out.
 
 - [part1]'S MELON CHECK FLAKY (Claude, 2026-12-15) - DONE (closed 2026-12-25). Was OPEN: on the same build it passed (the full run) and then failed three times, each time a
   pixel or two of the melon's or the far ship's sprites one colour step off (the melon's green for a mixed pen from 8204 on; the far ship's grey 0x555
@@ -188,7 +188,7 @@ written; "Was" gives the state it had at its last update.
   9982 and 9994, 10174 and 10186, 6 ticks on each); our ball never draws it (konCePCja shows none at those ticks).  Its shape, in the window's points
   (MX, MY = 144, 104): apex (143.5, -23.5), base 174 from 15.75 to 271.25; the disc touches it inside.  The apex is 23.5 lines above our window: the
   window's part can be drawn in the lines' plane (the disc stands still then), the apex needs sprites or is cut.  Plan: add it.
-  2026-12-15: sprites can (ASiC: then add it): the ball uses none, the Plus shows them over the border, Y may be negative (its high byte
+  2026-12-15: sprites can (so we add it): the ball uses none, the Plus shows them over the border, Y may be negative (its high byte
   0xFF).  The apex, 24 lines by 32 pixels: 4 sprites, magnified x2 across, x1 down, the lines' magenta; the rest in the lines' plane, put
   in and taken out at the flashes' ticks.  IN PROGRESS.
   2026-12-15: done in the emulator (`ball.py` triangle / trlists, `ball.asm` bltri, bltrp, trrom): in both screens from 9940 to 10196, its

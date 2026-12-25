@@ -1,4 +1,4 @@
-"""stgen.py OUT: SINEDOTS 3D's title for welcome.xpr (block 1), from title.py's model: "950 SINEDOTS 3D" (ASiC, 2026-12-19).
+"""stgen.py OUT: SINEDOTS 3D's title for welcome.xpr (block 1), from title.py's model: "950 SINEDOTS 3D" (our choice, 2026-12-19).
 
 Picture m shows the original's frame FRAMES[m] (tick TSPIN + 1 + that), 0 to 120 (the end's): each as soon after the one
 before as the Z80 has time for (schedule(): its time modelled from konCePCja's), at least 3 frames, 23 pictures.  The screens are the dots' (sgen.py: mode 1, A in bank 3, B in bank 0, lines 200 to 231 by the split): the Plus's

@@ -1,5 +1,5 @@
 ; ---- disk 2's chequered floor (poc/floor, fgen.py): block 1's page FPAGE (its free room) as the upper ROM, from SINEDOTS's end
-; (page 0's fentry0).  Option A (ASiC's, 2026-12-19): each pair of lines a CRTC frame of its own (R9 1, R4 0), its row (R12,
+; (page 0's fentry0).  Option A (our choice, 2026-12-19): each pair of lines a CRTC frame of its own (R9 1, R4 0), its row (R12,
 ; R13) written in the pair before, its two pens in the blank before it; the Z80 works the pairs out as the original works its lines.
 ; The frame: 139 pairs from line 299 to 264 (the original's lines 28 to 305), then a frame of 34 lines (265 to 298, R9 0, R4 33,
 ; its VSYNC at 272 as every scene's) for the tune.  Mode 1, R1 45, the first word under the border (the soft scroll's bit 7).
@@ -10,7 +10,7 @@
 ; (fsync): pair 0 from line 299.  No drum plays in the floor's ticks (no drum list: tools/test_floor.py): the drums' volumes are
 ; not copied (b_on 1: the tune leaves them to the display, which skips them).  So the sync is the drums' channel, 0: the ASIC serves
 ; the channels in turn, and AceDL put channel 2's INT 9 us later in frames where the SID voice's channel 1 wrote the AY on that line
-; (ticks 10809 to 11456, a flash each time; ASiC saw them, 2026-12-20); channel 0's comes first.
+; (ticks 10809 to 11456, a flash each time; we saw them, 2026-12-20); channel 0's comes first.
 FPAGE   equ PG1_11
 FPOFF   equ 9952                        ; (page 11's free room: tools/build_welcome.sh)
 FTPAGE  equ PG1_21
@@ -380,7 +380,7 @@ fsu_end: ld hl,FRR+((1-FI5)&1023)         ; the first frame's start (its address
         ld hl,0x1000+FDP                ; its twin for channel 2 in the last frame: PAUSE FDP, NOP, STOP, no INT of its own.  With
         ld (FDLIST+6),hl                ; both INTs on one line, AceDL served channel 2's ~9 us later, inside ltr; ltr's DCSR write
         ld hl,0x4000                    ; cleared its flag but AceDL kept the Z80's request: ltr's EI took it at once, lgo came two
-        ld (FDLIST+8),hl                ; lines early and the logo's frames were garbled (ASiC's report, 2026-12-23; FINDINGS A10)
+        ld (FDLIST+8),hl                ; lines early and the logo's frames were garbled (our report, 2026-12-23; FINDINGS A10)
         ld bc,0x7F00+RMR2_P0_ASIC
         out (c),c
         xor a
@@ -642,7 +642,7 @@ fblk:   BWAIT1 128-2-3
 ; ---- step 139 (pair 139, black): the border frame from it, line 265 (ftr2 at its start, t = 3)
 ftr:    ld sp,STACK                     ; 3 (no wait here: R4 33 below landed ~6 us before line 265's end, and the DMA's cycles
                                         ; made it 3 to 6 us late in some frames (AceDL, ticks 11289 and 11294): the border frame a
-                                        ; line late, frames of 313 and 311 lines, ASiC's OSSC lost its sync (2026-12-23).  Now
+                                        ; line late, frames of 313 and 311 lines, our OSSC lost its sync (2026-12-23).  Now
                                         ; ~9 us earlier: the list's address at line 265's start, its CRTC writes ~18 us from its end)
 ftr2:   ld hl,FDLIST                    ; 3: the sync's list, from this line (its HSYNC: ~46 us in)
         ld (ASIC_DMA0+0),hl             ; 5

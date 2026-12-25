@@ -4,9 +4,9 @@ bitplanes interleaved, 160 bytes a row, 20 rows), each character's offset at 0x4
 centred at 0xB0 - its width / 2, each glyph ORed in (the blitter: D = A | B), 22 lines apart.
 
     font.py CHIP            checks that it draws text1.bin and text2.bin exactly (with NEW's changes)
-    font.py CHIP WRITE      writes text1.bin and text2.bin with NEW's changes: what the Plus shows (ASiC, 2026-12-16 and 2026-12-19):
+    font.py CHIP WRITE      writes text1.bin and text2.bin with NEW's changes: what the Plus shows (our choice, 2026-12-16 and 2026-12-19):
                             "4800" -> "1300" (650 stars and their mirrors, gen.py's NMAX), "IN 2 BPLS" -> "AT 25 FPS" (the
-                            starfield's rate; ASiC: frame rates for bitplanes), "QUARTER IT" -> "CUT 1300 STARS" (the
+                            starfield's rate; our choice: frame rates for bitplanes), "QUARTER IT" -> "CUT 1300 STARS" (the
                             real numbers, not a quarter), "1200" -> "100" (the cube's: gen.py's NCUBE, 25 entries, 50 stars and
                             their mirrors)
 

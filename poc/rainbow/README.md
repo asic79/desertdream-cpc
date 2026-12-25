@@ -17,7 +17,7 @@ cube gone by about 4775, a flash at about 4865, then "BY THE WAY... BIG BALLS").
   colours 9, 10, 11 every second line from a ramp (each face its own direction in colour: red, green, blue and mixes, up 6
   steps and down 4), so the faces show bands of rainbow that move with the shade.
 
-## On the Plus (ASiC chose A, the sprites, 2026-12-16)
+## On the Plus (we chose A, the sprites, 2026-12-16)
 
 Size, from the corners (8 at +-300, the centre 3000 away, 400 / z): the cube is 89 to 139 pixels across and down, 125 on average,
 wider than 128 in about half the frames.  A line crosses three faces in about 10% of the cube's lines (at most 60 lines, when a

@@ -13,7 +13,7 @@ The program (0x45000; FS-UAE dd7 states before it, dd8 after it; cache/work/sine
 - Then s = 0x420, a = 0: 3 more pictures; the line in one plane (0x45b94) in 0CCF, +0x110 a frame to FFF, then an interrupt
   takes 0x111 off every 4th frame to black (60 frames); then the dots (sinedots.py).
 
-On the Plus the number says "950" (the dots it shows; ASiC, 2026-12-19): a 9 drawn in the digits' style (NINE) in the
+On the Plus the number says "950" (the dots it shows; our choice, 2026-12-19): a 9 drawn in the digits' style (NINE) in the
 2's place, so the number still ends by the text.
 
 The ticks (the recording, cache/work/disk2/disk2.mkv, frame by frame): the text unrolls from TREVEAL, the 120 frames from

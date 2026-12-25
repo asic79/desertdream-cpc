@@ -168,7 +168,7 @@ def hits():
 
 
 def colours_hits(n, hs):
-    """as colours, but the white runs from far to near from each drum hit (ASiC, 2026-12-20: the original's 48-frame
+    """as colours, but the white runs from far to near from each drum hit (our choice, 2026-12-20: the original's 48-frame
     counter drifts across the tune's 52/34-frame drums): far white at the hit's tick, middle 16 ticks later, near 31 (the
     original's spacing); a hit before the run's end starts it again.  Tick 5978 + i for i < n"""
     cur = {0: 0, 1: 0, 2: 0}

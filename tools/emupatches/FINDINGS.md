@@ -1,7 +1,7 @@
 # Emulator findings
 
 Every place found where konCePCja (or AceDL) differs from the GX4000, or from each other: one entry each, for patches to
-upstream konCePCja (https://github.com/ikari-pl/konCePCja).  ASiC's rule (2026-12-16): log all of them, AceDL's too.
+upstream konCePCja (https://github.com/ikari-pl/konCePCja).  Our rule (2026-12-16): log all of them, AceDL's too.
 Status: OPEN (not yet a patch), LOCAL (a local patch or test option), PR (upstream pull request), MERGED.
 
 ## konCePCja
@@ -116,8 +116,8 @@ master alone each scroll write shows a line early (its raster interrupt fires a 
 
 ### K7. A sprite's Y is counted from the monitor frame's first line, not the CRTC frame's (LOCAL option; upstream issue #258, PR #259)
 Disk 2's credits (`poc/credits`) run two CRTC frames a picture: A (184 lines) and B.  The square (16 sprites) placed in A
-showed again 184 lines lower in AceDL (`cache/work/ace/d2/t15235.png`: orange from 6 to 87 and from 374 to 455, the
-ASiC's report of 2026-12-20), never in konCePCja.  AceDL compares a sprite's Y with the CRTC frame's line (VCC x (R9 + 1)
+showed again 184 lines lower in AceDL (`cache/work/ace/d2/t15235.png`: orange from 6 to 87 and from 374 to 455, as
+in our report of 2026-12-20), never in konCePCja.  AceDL compares a sprite's Y with the CRTC frame's line (VCC x (R9 + 1)
 + RA), as the CPC wiki has it (the ASIC page: the Y from VCC and VLC; "Sprites Multiplexing": a screen split shows a
 sprite in each part).  konCePCja (video.cpp `plus_refresh_line`) counts from the monitor frame's first displayed line
 (`first_active_row`).  Local option `asic.sprite_y_crtc=1` (video.cpp `plus_cull`): the CRTC's `frame_line`, the cull
@@ -128,7 +128,7 @@ the CRTC rule.  Upstream (2026-12-21): issue #258, PR #259 (the rule as the only
 ### K11. Under 150 Hz konCePCja's sound is louder than AceDL's (OPEN, observed 2026-12-21)
 Disk 2's tune over the creature (ticks 6785 to 8510; the bass a plain square at 41 to 49 Hz on A and C): the same registers
 (`[d2music]`), recorded in both (konCePCja `record wav`, AceDL by the SDL disk driver).  The band from 30 to 150 Hz is 4 to 6 dB
-lower in AceDL, the whole sound only slightly.  ASiC heard the bass weak on the GX4000 as in AceDL.  Likely an output filter
+lower in AceDL, the whole sound only slightly.  We heard the bass weak on the GX4000 as in AceDL.  Likely an output filter
 (the GX4000's audio out has a coupling capacitor: a high-pass) that AceDL models and konCePCja does not; not yet measured on the
 hardware.  Data in cache/work/rzbass (kc.wav, ace-before.raw, acelog-before.json).
 
@@ -212,7 +212,7 @@ interrupts), then report upstream.  Meanwhile checks that time things at breakpo
 ### K16. Mode 0 under a soft scroll of 2, 6, 10 or 14 (half a mode 0 pixel): garbage on the GX4000, a clean shift in konCePCja and AceDL (2026-12-24; the fix confirmed on the GX4000; no test cart yet, not reported)
 
 The KEFRENS logo's fade-out slid its mode 0 picture one original pixel a step: soft scroll 2 a step (bit 7 on, R13 a word back
-from 8).  On ASiC's GX4000 (OSSC to an OLED; the credits' mode 2 there perfectly sharp) the picture "glitches, visible garbage"
+from 8).  On our GX4000 (OSSC to an OLED; the credits' mode 2 there perfectly sharp) the picture "glitches, visible garbage"
 exactly from the slide's first step.  Both emulators show every step as the model (test_logo; AceDL grabs
 `cache/work/logo/acefade.py`, every frame of the fade the same as konCePCja's but for which fade step was grabbed).  No other scene
 scrolls mode 0 but by whole pixels (the WELCOME band: 4 a step), and the soft scroll's hardware tests were mode 1 (hscroll_test,
@@ -229,7 +229,7 @@ at the logo's switch to the credits; konCePCja (`KONCPC_VSYNC_LOG`) every frame 
 line 265's end) came 3 to 6 us late, and the credits' 6 ms copy ended past A's line 48 before PRI 48 was written (no interrupt
 in that frame: konCePCja compares PRI at HSYNC, equal only, as AceDL; the copy was simply faster there).  A GX4000 takes no CPU
 time for the DMA (K1), so konCePCja is right here.  The demo was given margin anyway (by23: the floor's writes 9 us earlier, the
-credits' first interrupt at line 144); by25 passed on ASiC's GX4000 with the OSSC in sync.  Do not trust AceDL's timing of
+credits' first interrupt at line 144); by25 passed on our GX4000 with the OSSC in sync.  Do not trust AceDL's timing of
 code that runs while the DMA does.
 
 ### A1. The sound DMA's REPEAT makes one pass less (known; GX4000 HW-104 sides with konCePCja + 0028/0032)
@@ -259,7 +259,7 @@ Disk 2's floor (`poc/floor`) first waited for PRI 33 in a frame of 1-line rows (
 konCePCja fires at the frame's 34th line (its `frame_line`, the CRTC's scanline count).  AceDL never fires: PRI 8 fires
 there at row 1 (line 266), and not at row 33 (264, no 8-bit wrap).  So AceDL compares PRI with VCC x 8 + RA; konCePCja
 with the lines since the frame's top.  Both are the same with 8-line rows (every scene before the floor), different
-otherwise.  The GX4000 not yet asked (no cart burning, ASiC's rule of 2026-12-16).  The floor no longer depends on it:
+otherwise.  The GX4000 not yet asked (no cart burning, our rule of 2026-12-16).  The floor no longer depends on it:
 its sync is channel 2's INT (a PAUSE 33 list started at line 265), which both put in line 299 (AceDL 2 us later, as
 HW-142's GX4000).  Probe: `cache/work/floor/ace/pri.py` (on builds with the PRI sync, before the DMA one).
 
@@ -272,7 +272,7 @@ pad's channel 0 playing), against 0 to 2 elsewhere and in konCePCja.  An R9 writ
 the line's decision, and AceDL's CRTC stayed a row out from then on (picture A black).  The cart now writes R9 and R4
 ~30 us from any line end; 250 frames probed on rows (`cache/work/logo/aceprobe2.py`).  The GX4000 not asked: which of
 the two R6 rules is right does not matter to the cart now.
-2026-12-20: the same 9 us in the floor (ticks 10809 to 11456, ASiC saw the floor flash), where no drum plays: in frames
+2026-12-20: the same 9 us in the floor (ticks 10809 to 11456, we saw the floor flash), where no drum plays: in frames
 where the SID voice's channel 1 writes the AY on the sync's line (every 160 ticks the same gaps: 15, 17, 20, 28), channel 2's
 INT came 9 us late and the next 9 us early (`cache/work/ace/fprobe.txt`); the floor's pens have ~7 us to spare.  So AceDL
 serves the channels in turn, 0, 1, 2, a LOAD taking ~9 us.  The floor now syncs on channel 0 (the drums', idle there): 664
@@ -302,7 +302,7 @@ GX4000: a sprite above the top shows) draws line 0.  HW-108 could not tell one l
 rewriting every sprite byte with the same value for ever.  AceDL shows black specks in the white, in vertical runs (one per
 write: half a magnified pixel wide, a line high), in most frames (`cache/work/ace/sw/`).  konCePCja: none.  The rainbow cube's
 writer (poc/rainbow) rewrites rows during the display, so AceDL shows such specks in its faces in about one frame in eight
-(ASiC saw them).  GX4000 (HW-155, 2026-12-21): black specks, drifting upwards.  So the hardware loses the pixel and
+(we saw them).  GX4000 (HW-155, 2026-12-21): black specks, drifting upwards.  So the hardware loses the pixel and
 konCePCja is the one wrong: K10.
 
 
@@ -319,7 +319,7 @@ Disk 2's floor, last frame: channels 0 and 2 ran the same list (PAUSE, INT, STOP
 channel 2's ~9 us after channel 0's (A6's turns), while the handler (the logo's ltr) ran with interrupts off; ltr wrote DCSR
 (both flags cleared: DCSR read 0x17 before, 0x06 after), yet AceDL kept the Z80's request (the Gate Array's intPending 1)
 and ltr's EI, 18 lines on, took it at once: the logo's first frame two lines early, its CRTC frames lost from then on (the
-garbled logo and the tune too fast ASiC saw, 2026-12-23).  konCePCja drops the request with the flag.  The ASIC's DMA
+garbled logo and the tune too fast we saw, 2026-12-23).  konCePCja drops the request with the flag.  The ASIC's DMA
 interrupt should follow its DCSR flags (cleared by the write); a GX4000 not asked.  The cart no longer depends on it: channel
 2's list in that frame is a twin with a NOP for the INT (`poc/floor/fpart.inc`, FDLIST + 6).  Probe:
 `cache/work/probes/acelogo2.py` (exec breakpoints, CRTC counters, DUMP=n for AceDL's whole state).

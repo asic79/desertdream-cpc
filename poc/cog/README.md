@@ -9,7 +9,7 @@ and checks inks and screen at every tick.
   R12 alone.  So it moves 50 times a second where the pictures are ready in time.
 - `path.txt` (not in this repository; place, size, turn) and `spin.txt` (not in this repository; its angle) are fitted from the recording.  It never swings back: it turns ever faster in one direction, and at 25 pictures a
   second 24 teeth only seem to go backwards.
-- The flicker of red and violet stays as in the original, every second tick (ASiC, 2026-12-14).  The big triangles in it are, on the Amiga, two bit planes that show
+- The flicker of red and violet stays as in the original, every second tick (our choice, 2026-12-14).  The big triangles in it are, on the Amiga, two bit planes that show
   memory with something else in it; ours are noise, triangles and the cog's own other planes.
 - The window (72 bytes x 224 lines) is smaller than the Amiga's picture: what flies past is cut at its edges.
 - Edge on it is at least three pixels wide, or it falls apart into steps and dots (HW-121).  In the burst, three pictures in 18 ticks and a third of

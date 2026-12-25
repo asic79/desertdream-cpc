@@ -39,17 +39,17 @@ then black: not studied yet (the bars' program or the loader).
   about 70 ms a frame: about 14 pictures a second.  At 25 a second about 1800 stars fit; at 50, about 900.
 - The table: 64 frames x 1800 stars x 2 bytes = 230 KB (the pixel's place in the byte from the list it is in); at 25 a second
   only 32 frames are shown (115 KB); half the stars halves it again.
-- ASiC's choice (2026-12-16): 25 pictures a second with 1800 stars (900 and their mirrors; the original's counts halved where
+- Our choice (2026-12-16): 25 pictures a second with 1800 stars (900 and their mirrors; the original's counts halved where
   they are higher).  So every second frame of the loop: 32 frames x 900 stars x 2 bytes, about 58 KB.
-- Then 1300 (ASiC, 2026-12-16): with 1800 a picture took about 49 ms where the tune plays samples (their DMA about 3.3 ms a
+- Then 1300 (our choice, 2026-12-16): with 1800 a picture took about 49 ms where the tune plays samples (their DMA about 3.3 ms a
   frame, the volumes' copy 2.2 ms, in konCePCja's timing), not 40; the bigger table that would have kept 1800 (the mirror's address
   stored, 64 KB more) was not worth the cart.  650 stars and their mirrors: `NMAX` 325 in `gen.py`.
-- The table (ASiC's choice, 2026-12-16, over 168 KB of ready bytes): one address a star, the mirror worked out, the pixel ORed
+- The table (our choice, 2026-12-16, over 168 KB of ready bytes): one address a star, the mirror worked out, the pixel ORed
   in; stars grouped by their pixel's place, near or far and the mirror's sum, with counts for each picture: about 68 KB.  The
   second screen lies under the ROMs (banks 3 and 0), so while it is drawn the table is the lower ROM at 0x4000 (a page of the
   first 8), the drawing code runs from RAM and the interrupts are IM 2.
 
-## Fixes (2026-12-16, ASiC's report from the emulators)
+## Fixes (2026-12-16, our report from the emulators)
 
 - The stars came out in two clusters, one near the left side and its mirror on the right: `gen.py` took the original's 0x16
   bytes as a margin, but its line starts there before x = 0 (`stars.py`'s `planes` reads from offset 0), so x = 0 is the middle.
@@ -58,7 +58,7 @@ then black: not studied yet (the bars' program or the loader).
 - The band's text started a row late, its last line cut off, on the GX4000 (HW-152's video) and AceDL: the split's address is
   the text itself, SIMG, whatever the vertical scroll; konCePCja shows it a row early (FINDINGS K6).
 - The texts say what the Plus shows: "1300 STARS AT 25 FPS?" (650 stars and their mirrors, 25 pictures a second for the
-  original's "IN 2 BPLS") and "NOW LET'S CUT 1300 STARS DOWN TO 100 STARS" (for "QUARTER IT DOWN TO 1200": the cube's 50 and their mirrors; ASiC, 2026-12-16 and 2026-12-19),
+  original's "IN 2 BPLS") and "NOW LET'S CUT 1300 STARS DOWN TO 100 STARS" (for "QUARTER IT DOWN TO 1200": the cube's 50 and their mirrors; our choice, 2026-12-16 and 2026-12-19),
   drawn by `font.py` with the original's font and routine (from the state's chip RAM; checked on the original texts first).
 
 ## Timing (2026-12-16)

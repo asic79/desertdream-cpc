@@ -1,5 +1,5 @@
 ; ---- disk 2's KEFRENS logo (poc/logo, lgen.py): block 0's page LPAGE (its free room) as the upper ROM, from the floor's border of
-; tick LSTART (fpart.inc's ltramp, block 0 selected).  Mode 0 (ASiC's choice, 2026-12-20): 16 pens, one changed before each
+; tick LSTART (fpart.inc's ltramp, block 0 selected).  Mode 0 (our choice, 2026-12-20): 16 pens, one changed before each
 ; line, 16 sprites over the snake's head; each frame's colours from its palette (logo.py's: the original's fades).
 ; The floor copied the picture into the RAM (lgen.py's plan), and the lines' pens (LSWR) and the volumes' routine (LVR).
 ; The frame: A (lines 8 to 183: rows 0 to 21, bank 0, R9 7, R4 21), B (184 to 247: rows 22 to 29, bank 3, R4 7), the border (248
@@ -177,7 +177,7 @@ lvback: BWAIT1 64-15-35-4
         ld hl,(tick)                    ; ticks LSTART + 3 to + 6: the pad's two lists (channel 1's: LOADs of R9, STOP) made again,
         ld de,-(LSTART+3)               ; as music_init made them: scenes since have laid their tables over the first (the floor's
         add hl,de                       ; FNP and FDLIST at 0x9300, and more): its volumes went into a broken list (the pad garbled
-        ld a,h                          ; from 11477 on, ASiC's report, 2026-12-20; AceDL: 213 to 281 of 311 wrong)
+        ld a,h                          ; from 11477 on, our report, 2026-12-20; AceDL: 213 to 281 of 311 wrong)
         or a
         jr nz,7F
         ld a,l

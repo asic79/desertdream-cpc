@@ -121,7 +121,7 @@ psgn:   ld (hl),a
         ifdef MEXT
 ; the drums' list filled last time, started at a fixed line (a scene's interrupt, with m_ext not 0: the credits, whose tune runs from
 ; the main loop, its line one frame in two 11 lines later; the lists, 311 lines, were cut short and paused in turn: the pad rasped and
-; sounded out of tune from the logo's end, ASiC's report 2026-12-23).  HL, A
+; sounded out of tune from the logo's end, our report 2026-12-23).  HL, A
 ; d_go stays (the tune clears it in its next call); m_was: the list started last, not started again (a frame without the tune's
 ; call), 0 after a frame without one
 mstart: ld hl,(d_go)
@@ -659,7 +659,7 @@ drumon: ld c,(hl)               ; number
         ifndef NOPAD                    ; (disk 2 has no pad)
 ; the pad, once a frame: pad_new collects what was pressed since it was read
         ifdef FINAL
-pad:    ret                     ; (the final cart: the pad is not read, no section jumps (ASiC, 2026-12-24); pad_new stays 0,
+pad:    ret                     ; (the final cart: the pad is not read, no section jumps (our choice, 2026-12-24); pad_new stays 0,
         else                    ; the tests write it)
 pad:    ld bc,0xF40E
         out (c),c

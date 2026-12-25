@@ -622,7 +622,7 @@ crisr0:
         disp CRISR
 ; the first A's interrupt (line CRPRI1): PRI 48 again for the frames after, then as crha.  The copy of this code (crtrans, ~6 ms)
 ; ends past A's line 48: AceDL (as the ASIC) raises no interrupt for a PRI written past its line, so that A kept R4 40 (41 rows,
-; its VSYNC at row 31): two frames of 286 and 311 lines, ASiC's OSSC lost its sync (their report, 2026-12-23)
+; its VSYNC at row 31): two frames of 286 and 311 lines, our OSSC lost its sync (2026-12-23)
 crha1:   ld a,48
         ld (ASIC_PRI),a
 ; A's line 48: its R4, R6, R7; B's start

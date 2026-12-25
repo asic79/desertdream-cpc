@@ -14,7 +14,7 @@ The copper writes each frame's colours while the CPU is still stepping them, so 
 comes after the CPU's: `last_write()` counts the 68000's cycles.  With that, 2094 of 2100 colour samples from the
 recording match (the 6 others are blur at small regions' edges).  Frame 0 (white) is tick 11456; 281 frames.
 
-## On the Plus (ASiC's choice, 2026-12-20: mode 0 and sprites on the head)
+## On the Plus (our choice, 2026-12-20: mode 0 and sprites on the head)
 
 `lgen.py` makes everything from `logo.py` and `lart.txt` (not in this repository); `lpart.inc` is the code, in block 0's page 17 (its free room).
 
@@ -27,7 +27,7 @@ recording match (the 6 others are blur at small regions' edges).  Frame 0 (white
   distinct), copied to RAM in the border; a line's pen change is `pop bc`, `ld l,c`, `ld e,b`, `ldi`, `ldi` (15 us).
 - **The fade-out's slide.**  By whole mode 0 pixels: 2 of the original's every second step, soft scroll 4 a mode 0 pixel (0, 4, 8,
   12); from 8 of the original's pixels on, R13 one word back and the scroll from 0 again.  (Half pixels, soft scroll 2, 6, 10, 14,
-  showed garbage on the GX4000 from the slide's first step, though both emulators show them clean: ASiC, 2026-12-24.)  The
+  showed garbage on the GX4000 from the slide's first step, though both emulators show them clean: 2026-12-24.)  The
   soft scroll's bit 7 is always on (the first word, black, under the border: the scroll's left edge shows garbage else).
   The sprites' X moves with it.  (The original also hides the pixels that slide past its right edge; here they stay, as
   they fade to black.)

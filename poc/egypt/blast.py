@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The blast behind the black pyramid, tick 9401 to 9833: a still picture in the standard screen, 320 x 200 (ASiC's choice:
+"""The blast behind the black pyramid, tick 9401 to 9833: a still picture in the standard screen, 320 x 200 (our choice:
 its overscan made the OSSC lose its sync twice, HW-123).
 
     blast.py SHEET.png TICK...      what the model shows at those ticks

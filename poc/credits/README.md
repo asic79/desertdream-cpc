@@ -46,7 +46,7 @@ the code, in block 0's page 17 after the logo's (7653 of the page's 7676 free by
   and keep the ASIC's page in, since the tune writes the ASIC (its SID voice).  The drums' volumes: the tune copies them (`b_on` 0);
   the logo's last frame's by `crvolr`.  The tune loops as the original's (`m_tab`, `tools/test_music.py`).
 
-## The port's addition (ASiC, 2026-12-20)
+## The port's addition (2026-12-20)
 
 After the original's last text and two empty lines: "CONVERSION BY ASiC", "WITH ASSISTANCE FROM" (the font has capitals only: a lowercase i drawn in its way,
 a 3-pixel dot over an 8-line stem), then a picture (`crpic.py` from a picture not in this repository), 250 lines, a line a step, then the
@@ -55,7 +55,7 @@ original's empty lines.  A loop is 1750 steps now (1460).  `credits.py` models i
 - **The picture** in mode 2: the line art inverted to white on black, the caption's letters by their white fill, the body's "ASIC"
   label redrawn in a 4 x 5 font, 432 x 250 (H down by 250/579, twice that across for mode 2's pixels).  Its lines are runs (a byte
   skip << 4 | count, then the bytes; 2852 bytes) drawn by `crpicl` in the RAM, which pages them in.
-- **The square** in the 16 sprites, 4 x 4 at X x 2 (55 x 55 sprite pixels, 5 pens), its colours inverted at ASiC's request:
+- **The square** in the 16 sprites, 4 x 4 at X x 2 (55 x 55 sprite pixels, 5 pens), its colours inverted (our choice):
   an orange splat in a white square (each colour c to orange + white - c, so the edges' blends stay).  Put into the ASIC a sprite a frame
   after the banks' clear.  Their Y follows the picture (written in the border with the soft scroll); they are off from the window's
   line 283 (B's line 96: `croff`, only the two rows that can be there, timed between the square's end on line 282 and its start on

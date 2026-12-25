@@ -1,4 +1,4 @@
-"""fgen.py: the chequered floor on the Plus (fpart.inc), option A (ASiC's choice, 2026-12-19): each 2 lines a CRTC frame of
+"""fgen.py: the chequered floor on the Plus (fpart.inc), option A (our choice, 2026-12-19): each 2 lines a CRTC frame of
 their own (R9 1, R4 0) whose row is the floor's picture line at one of 77 widths, its two pens written in the line before; the
 Z80 works each pair of lines out as the original works its lines (floor.py), the first line's picture line and shade shown on both.
 

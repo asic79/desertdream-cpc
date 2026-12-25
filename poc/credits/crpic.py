@@ -81,7 +81,7 @@ def make():
     (HERE / "pic.bin").write_bytes(np.packbits(lit, axis=1).tobytes())
     # the square: its colours to 12 bits, at most 15 of them (the most frequent, each new one apart from those taken)
     sq = np.array(im.crop(SQ).resize((SQW, SQH), Image.BOX)).astype(int)
-    # inverted at ASiC's request (2026-12-20): an orange splat in a white square; each colour c to orange + white - c,
+    # inverted (our choice, 2026-12-20): an orange splat in a white square; each colour c to orange + white - c,
     # so white and the square's orange trade places and the blends between them stay blends
     sq = np.clip(np.array([0xDD, 0x77, 0x55]) + 255 - sq, 0, 255)
     c12 = (sq + 8) // 17

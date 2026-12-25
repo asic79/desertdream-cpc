@@ -1,9 +1,9 @@
 # Test plan: disk 2's bars and starfield (2026-12-16)
 
-**Closed (ASiC, 2026-12-25): every item below is done; the single cart plays the whole demo end to end on the GX4000
+**Closed (2026-12-25): every item below is done; the single cart plays the whole demo end to end on the GX4000
 (2026-12-24).**
 
-The rule (ASiC, 2026-12-16): no hardware run unless the evidence shows it is required and a hard blocker.  Everything
+Our rule (2026-12-16): no hardware run unless the evidence shows it is required and a hard blocker.  Everything
 below is decided from the hardware results already recorded, the code, konCePCja and AceDL.  A further emulator only
 with a written justification first.
 
@@ -112,7 +112,7 @@ None planned.  The demo cart goes to the GX4000 only as the next normal run of t
   picture takes 29-33 ms, but 38-39.8 ms of the 39.9 ms window where text 1's band and the tune's sampled drums
   overlap (ticks ~2690-2740).  The frame interrupt: 1.19 ms a frame without the drums, 3.65 ms with them (the drum
   list fill: 311 x 7 us); the band's handlers 0.66 ms, its safe drawing ~0.35 ms a frame.  So no margin there: 5
-  pictures late in AceDL, 8 in konCePCja.  Ways to gain the time (to be decided with ASiC): the drum fill by
+  pictures late in AceDL, 8 in konCePCja.  Ways to gain the time (to be decided together): the drum fill by
   POP (~0.9 ms a picture), the mirrors' addresses in the tables (~3.9 ms a picture, +2 pages of cart: block 1 has 1
   free), fewer stars, the drums at half rate.
 - **Checks on this build:** test_stars VERIFIED, test_welcome VERIFIED (1057 pictures).  test_bars DIVERGED as before
@@ -120,7 +120,7 @@ None planned.  The demo cart goes to the GX4000 only as the next normal run of t
   GX4000's DMA, HW-146) it fails differently: from the bars' frame ~127, 125+ lines wrong a frame - the bars' timing
   was calibrated against the CPU hold.  The bars' rework (section 4's last paragraph) is next and is checked with
   `asic.dma_cpu_free=1` in konCePCja and in AceDL.
-- **The stars' time: fixed (ASiC's go-ahead, 2026-12-16).**  Each mirror's address is now in the tables (gen.py: a star
+- **The stars' time: fixed (agreed, 2026-12-16).**  Each mirror's address is now in the tables (gen.py: a star
   and its mirror, a word each): 3 us less a star drawn and 3 erased, ~3.9 ms a picture.  Room: B's tables in pages 1 to
   3 (the lower ROM: 0 to 7 only), A's in 4, 5 and 30, the counts in 6, the texts in 31 (block 1 had 30 and 31 free; the
   tune is not trimmed).  konCePCja (`asic.dma_cpu_free=1`), ticks 2300 to 3500, twice: never late, the tick +1 every

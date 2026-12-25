@@ -3,7 +3,7 @@
 The cube is in the 16 sprites, 4 x 4, magnified 4 across and 2 down: a grid of 64 x 64 sprite pixels, each 2 of mode 1's
 pixels wide and 2 lines high, its top left at x 112, line 64 (our line 0 = the original's 12): its centre is the original's
 (176, 140).  8% smaller than the original (its biggest pictures lose a pixel at an edge).
-A picture every PER = 4 frames (12.5 a second; ASiC aimed at 3, 2026-12-17, but it does not fit beside 100 stars and the
+A picture every PER = 4 frames (12.5 a second; we aimed at 3, 2026-12-17, but it does not fit beside 100 stars and the
 tune: 4 chosen): picture m shows at ticks TP0 + PER m to TP0 + PER m + PER - 1, drawn from the original's frame interrupt
 k = PER m + 1 (the picture the original shows at the first of those ticks).
 

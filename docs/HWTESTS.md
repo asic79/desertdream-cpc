@@ -6,10 +6,10 @@ each entry saying what to do, what to look at, and what each outcome means.
 Flag only hardware-sensitive changes (timing, the PSG / PPI, the ASIC,
 banking, interrupts, power-on RAM, an emulator disagreement, the eye / ear).
 
-How to ask: one plain action and one plain question per check; say what every number and name means; never let ASiC count or keep track of
-settings.  (ASiC's words about HW-88, HW-89 and HW-92: confusing and annoying.)
+How to ask: one plain action and one plain question per check; say what every number and name means; never leave the tester to count or keep track of
+settings.  (HW-88, HW-89 and HW-92 asked for that: confusing and annoying.)
 
-## Last bundle: done (ASiC, 2026-12-25)
+## Last bundle: done (2026-12-25)
 
 Every test in this file is done: the single cart plays the whole demo end to end on the GX4000 (2026-12-24).
 
@@ -36,8 +36,8 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
 - HW-152 (2026-12-16) `cache/work/hw152/`: RED.  The starfield
   appears (the crash is gone) but is broken: late from its first picture (the edge red throughout), the screen offset,
   the OSSC losing sync on the way in (dark and silent 24.6-28.1 s of the video, then the OSSC's own label), the music's
-  speed inconsistent (ASiC).  AceDL shows the same lateness; konCePCja does not (`tools/emupatches/FINDINGS.md` K3, A2).
-- HW-150, HW-151 (2026-12-16) `cache/work/hw150/` (ASiC's report): both crashed after the bars, the OSSC losing sync.
+  speed inconsistent.  AceDL shows the same lateness; konCePCja does not (`tools/emupatches/FINDINGS.md` K3, A2).
+- HW-150, HW-151 (2026-12-16) `cache/work/hw150/` (our report): both crashed after the bars, the OSSC losing sync.
   HW-150 (the switch from page 0): white, the last step "all made ready" (so at the first IM 2 interrupt, or just before).
   HW-151 (the switch from RAM): garbage and noise for some seconds, then orange (pictures had been drawn).  So the block
   switch works either way; the crash comes with the starfield's IM 2.  Cause: the "Plus vectored interrupt bug" (a raster
@@ -45,7 +45,7 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
   vector 4 was never set.  The starfield takes about 8 raster interrupts a frame, the bars about 1.
   Also seen: where the scroller changes to the bars, one frame of a black and white bar across the middle out to both
   borders, and the music pauses with it; the bars' late colour at the left (HW-143) still there.
-- HW-141, HW-146 to HW-149 (2026-12-16) `cache/work/hw148/` (ASiC's report, a photo and a video):
+- HW-141, HW-146 to HW-149 (2026-12-16) `cache/work/hw148/` (our report, a photo and a video):
   - HW-146 GREEN: the red stripe is straight, from about line 3 to line 198 of the ruler's 200 (the test's 196 lines, from the
     interrupt at line 1).  So the sound DMA takes no measurable time from the CPU, not even a microsecond a line: konCePCja
     (1 us a line upstream, about 9 us a LOAD with patch 0036) draws the same cart as scattered dashes.  0036's CPU hold is wrong; its
@@ -55,7 +55,7 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
   - HW-141 GREEN: the triangle's top point whole, the OSSC keeps its picture.  After the triangle, one frame shows two halves of
     the ball left and right of the centre; it goes without leaving anything and the scene runs on to the spikes.
 - HW-142 to HW-145 (2026-12-15) `dmaint_test.cpr` md5 ab48d70ee3f4811b5e98c6c54d285988, `welcome.xpr` md5 1bb1c1533c2078d4649d5b407cba4f99
-  (ASiC's report, photo and video):
+  (our report, photo and video):
   - HW-142: the red stripe's edge, against the ruler: about 18.7 us into the picture on lines 152 to 199 (channel 2 alone), about
     27.9 us on lines 21 to 151 (channel 0's LOAD on the line too).  konCePCja: 16.5 and 17.5.  So a DMA INT comes about 2 us later
     than konCePCja has it, and a LOAD run by another channel first adds about 9.2 us (konCePCja 1).  konCePCja issue #241; the
@@ -66,14 +66,14 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
     switch wrote the DCSR without the bars' channel 2, which stopped, and the border waited for its INT for ever.  Fixed in
     `music.inc` (HW-147).
 - HW-1 (2026-12-12) `build/xpr_switch_test.xpr` on a PicoGX in a GX4000:
-  GREEN (ASiC's report).  The three 512 KB blocks switch, with the switching
+  GREEN (our report).  The three 512 KB blocks switch, with the switching
   read done from RAM and from ROM, so a kernel mirrored in pages 0, 32 and 64
   can switch blocks in place.
 - HW-2 (2026-12-12) the first `build/desert.cpr` on a GX4000: the background
   bands are clean (RDELAY 7 holds on hardware); detail and speed accepted
-  (ASiC's report).
-- HW-3 (2026-12-12) the white captions of `build/desert.cpr`: closed by the
-  ASiC, nothing to report.
+  (our report).
+- HW-3 (2026-12-12) the white captions of `build/desert.cpr`: closed, nothing
+  to report.
 - HW-4 (2026-12-12) `build/vector.cpr` at RDELAY 9: JITTER on the right side of
   the bands; no stray pixels in the fills; live 3D and stored polygons look
   about equally fast, so live 3D it is.  By cycle count the first colour byte
@@ -134,52 +134,52 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
   was loaded, over the top of the next frame.  Changed, HW-32.
 - HW-30, HW-31 (2026-12-13) the letters, the credits, the sky: good, the letters' about 10
   pictures a second accepted.  No cap: the aim stays 50 Hz wherever the hardware allows.
-- HW-33 (2026-12-13) the stereo: ASiC's own wiring is crossed, the GX4000 is as expected: A left,
+- HW-33 (2026-12-13) the stereo: our own wiring is crossed, the GX4000 is as expected: A left,
   B both, C right.
 - HW-34 (2026-12-13) the ship, faster: "excellent".
-- (2026-12-13) konCePCja with patch 0025 sounds like the GX4000 (ASiC's ear).
-- HW-35 (2026-12-13) the sky's edges in `build/intro.cpr`: the jitter is gone (ASiC's report).
+- (2026-12-13) konCePCja with patch 0025 sounds like the GX4000 (by ear).
+- HW-35 (2026-12-13) the sky's edges in `build/intro.cpr`: the jitter is gone (our report).
 - HW-36 (2026-12-13) the Earth: rises evenly, the captions' small line (sprites) fades together
-  with the names (ASiC's report).  The stars grew wider as mode 0 came: see HW-37.
+  with the names (our report).  The stars grew wider as mode 0 came: see HW-37.
 - HW-32, HW-37 to HW-40 (2026-12-13) `build/intro.cpr`, md5 6af9563693cbe0cf8e92b8ca8af29515, on the
-  PicoGX in the GX4000: all passed (ASiC's report).
+  PicoGX in the GX4000: all passed (our report).
   - HW-40: a cart of 32 pages, 512 KB, loads.
   - HW-32: the eyes, in their place.
   - HW-37: the changes of mode, the stars, the ship's seven flat greys: acceptable.
   - HW-38: the flight past the Earth leaves nothing behind.
   - HW-39: the zoom, the white, the fade to all black; the pad's sections work after it.
-- HW-41 to HW-43 (2026-12-13) `build/part1.xpr`, md5 04a54698e8f60aa0961289f85f588475 (ASiC's report):
+- HW-41 to HW-43 (2026-12-13) `build/part1.xpr`, md5 04a54698e8f60aa0961289f85f588475 (our report):
   - HW-41: passed, the change of block.
   - HW-42: the speed is acceptable.  The dots on the pyramids while a text is there are seen: HW-45.
   - HW-43: failed, the ship far off jitters a lot and is very slow: HW-44.
   - Seen besides: stray pixels at the Earth's edge, stray lines left of LAXITY's Y: HW-46.
-- HW-44 to HW-46 (2026-12-13) `build/part1.xpr`, md5 8814c75447df66b437cad59ec79597cc (ASiC's report):
+- HW-44 to HW-46 (2026-12-13) `build/part1.xpr`, md5 8814c75447df66b437cad59ec79597cc (our report):
   - HW-44: the ship far off glides much better.
   - HW-45: the quiet dots look a bit better; but a pattern that comes and goes with the text does
     not look good: all the time, then (HW-47).  Should that not do, mode 0 is an idea.
   - HW-46: one pixel left on the Earth, at the left close to the top: HW-48.
-- HW-47 to HW-51 (2026-12-13) `build/part1.xpr`, md5 a33235cc6aa3398cb84413376f485264 (ASiC's report):
+- HW-47 to HW-51 (2026-12-13) `build/part1.xpr`, md5 a33235cc6aa3398cb84413376f485264 (our report):
   - HW-47 PASSED: nothing changes on the pyramids as a text comes or goes.
   - HW-48 PASSED: no pixel stands out from the Earth's edge.
   - HW-49 PASSED: the melon sits firmly on the ship, the ship's grey dots do not disturb.
   - HW-50: the melon glides, no flicker, no tearing, no colour jumps, the tune does not stumble.
     But the melon's launch and the impact on the pyramid are not in time with the music.
   - HW-51 PASSED: cuts and fade are clean.
-- HW-52, HW-53 (2026-12-13) `build/part1.xpr`, md5 3ee6372fdec7a19d2a4b47adc5b0baec (ASiC's report):
+- HW-52, HW-53 (2026-12-13) `build/part1.xpr`, md5 3ee6372fdec7a19d2a4b47adc5b0baec (our report):
   - HW-52: the launch is in time with the music; the impact is not (the blast came 47 ticks after the white
     began, as in the original): HW-55.
   - HW-53 PASSED: no word is cut off.
   - Seen besides: the ship has not landed when the scene changes; it should come down faster and level off: HW-54.
-- HW-54 to HW-56 (2026-12-13) `build/part1.xpr`, md5 eb8bc96108c2e8469be84122ee953bd6: PASSED (ASiC's report):
+- HW-54 to HW-56 (2026-12-13) `build/part1.xpr`, md5 eb8bc96108c2e8469be84122ee953bd6: PASSED (our report):
   the ship's landing, without a flicker; the impact on the tune's blast; the flight a tenth slower, its cuts.
-- HW-57 to HW-68 (2026-12-13) `build/part1.xpr`, md5 818161d7be7b96a622fa548bfdc36ecc: PASSED (ASiC's report), all of
+- HW-57 to HW-68 (2026-12-13) `build/part1.xpr`, md5 818161d7be7b96a622fa548bfdc36ecc: PASSED (our report), all of
   part 1: the blast over the whole screen and its fades, the change to the third block, the flashes on the music, the
   door, the ship near (5 to 6 pictures a second at its largest: fine, the dotted greys too), the missiles, the chase, the
   last fade, the tune coming round, the pad.
-  HW-57's note: ASiC's OSSC loses the sync for about a second when the screen gets its other shape for the
+  HW-57's note: our OSSC loses the sync for about a second when the screen gets its other shape for the
   blast, and again on the way back; it does so at every change of resolution, whatever the source.  Other scalers and
   CRTs: not tried.
-- HW-69 to HW-81 (2026-12-13) `build/part1.xpr` md5 0ee9ac99f529929fa0b167fa6e1ea438, four scenes of part 2 (ASiC's report):
+- HW-69 to HW-81 (2026-12-13) `build/part1.xpr` md5 0ee9ac99f529929fa0b167fa6e1ea438, four scenes of part 2 (our report):
   - HW-69 to HW-72 the picture: stable, sprites in place, fades clean, the tune in time: passed.
   - HW-75, HW-76 the poem: even, no seam: passed.
   - HW-77 the board's speed: good enough.  But the box is close to the upper end of the screen and clipped a bit: centre it.
@@ -190,7 +190,7 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
   - HW-73 the tune: the AY alone; the version with drums is dropped.
   - HW-74 "REVOLUTION": loud and clear, but at the wrong times; to be timed by ear against the module.  The module also has a
     "HUMANOID" voice: wanted too.
-- HW-82 to HW-97 (2026-12-14) `tunnel-rings5.xpr` md5 e532ef2fe7772c8bb9f4b0f7fa27e7ca, `tunnel-rings4.xpr`, `tunnel-rings3.xpr`, `hw88.xpr`, `hw92.cpr` (ASiC's report):
+- HW-82 to HW-97 (2026-12-14) `tunnel-rings5.xpr` md5 e532ef2fe7772c8bb9f4b0f7fa27e7ca, `tunnel-rings4.xpr`, `tunnel-rings3.xpr`, `hw88.xpr`, `hw92.cpr` (our report):
   - HW-82 the zooming text: the garbage is gone (the split's time was the reason); jittery at times: faster, or an even, limited rate.
   - HW-83 the board: centred, whole, clean: passed.
   - HW-84 "HUMANOID": the right word, hardly to be heard: louder.
@@ -203,10 +203,10 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
   - HW-96 the tunnel: passed, the syncs hold.  HW-97: 4 rings are the best.
   - HW-92 five photos: 8 red bands at R1 = 44, 4 at R1 = 40, also with R2 = 48, and 4 in test 2: the ASIC decides at
     the end of the display (R1), as AceDL has it; konCePCja's 28 (the line's end) is wrong.  Geometry 4 and test 3 were not among the photos.
-- HW-111 to HW-116 (2026-12-14) `demo.xpr` md5 835fae94ea0adb39113dfe4554e8d8f0, `melody.cpr` (ASiC's report): the discs are fine, the text zooms evenly, no garbage before
+- HW-111 to HW-116 (2026-12-14) `demo.xpr` md5 835fae94ea0adb39113dfe4554e8d8f0, `melody.cpr` (our report): the discs are fine, the text zooms evenly, no garbage before
   the cube, the voices sound much better in the centre, the launch's low notes much nicer.  HW-116: SID is much better than PLAIN: it replaces it.
   Wanted: the music not muted under the voices (HW-117); subtune 3 with the SID melody and the buzzing bass (HW-118).
-- HW-98 to HW-110 (2026-12-14) `demo.xpr` md5 1fc38238f3acbb17174b415d9f8b22f1, `bass.cpr`, `stripes.cpr`, `edges.cpr`, `bars.cpr`, `table.cpr` (ASiC's report;
+- HW-98 to HW-110 (2026-12-14) `demo.xpr` md5 1fc38238f3acbb17174b415d9f8b22f1, `bass.cpr`, `stripes.cpr`, `edges.cpr`, `bars.cpr`, `table.cpr` (our report;
   photos and videos):
   - HW-98 no black rectangle any more; HW-101, HW-102, HW-106, HW-107: passed.
   - HW-99 even but for the smallest part, a bit jerky there: the size read wrong from the recording (85 flat, a jump at each end).  Garbage for a few frames before the cube:
@@ -220,7 +220,7 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
   - HW-109 all 25 bars as long as in konCePCja with patch 0031.  The ends lie 3.1 characters after the wide mark, AceDL 3.0, konCePCja 2.5: a palette
     write through the ASIC's page shows about half a character too early there (no patch yet).
   - HW-110 red and yellow: patch 0030 is right.  What the registers read back: patch 0033.
-- HW-117 to HW-122 (2026-12-14) `demo.xpr` md5 4faa075261ac4b58950eeaf976f2b576, `voices.cpr`, `tune3.cpr` (ASiC's report):
+- HW-117 to HW-122 (2026-12-14) `demo.xpr` md5 4faa075261ac4b58950eeaf976f2b576, `voices.cpr`, `tune3.cpr` (our report):
   - HW-117 MED is the best of the three: part 2's tune has it now.  HW-118: SID sounds better: subtune 3 keeps it.
   - HW-119 the SID melody's volume climbs in small jumps where it fades in, heard only in quiet parts as the intro: the AY's steps are 3 dB.  Left as it is
     (finer steps would need the voice to swing between two levels: converter, data, player).
@@ -235,7 +235,7 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
     picture switched the upper ROM off in the middle of the far ship's reading from it.  The flip now takes only the mode (`poc/intro/kernel.inc`).
   - The pyramid's tip over the skyline during the text: the original cuts it in the same way: as it is.
   - Wanted: REVOLUTION in the middle (it was 14 pixels left); the Kefrens box faster (no room for it: see the board's README).
-- HW-123 to HW-131 (2026-12-15) `demo.xpr` md5 28a39ace71b50e5367f097f3527748a0, `welcome.xpr`, `rlal_test.cpr` md5 20833d34e1c3569056eb31bb65aeb45d (ASiC's report):
+- HW-123 to HW-131 (2026-12-15) `demo.xpr` md5 28a39ace71b50e5367f097f3527748a0, `welcome.xpr`, `rlal_test.cpr` md5 20833d34e1c3569056eb31bb65aeb45d (our report):
   - HW-123, HW-125: the demo runs to its end without a crash, and the OSSC keeps its sync throughout, the medal included, but for the overscan
     pyramid (the blast, 9401 to 9809): it loses it as the screen goes into that shape and again as it leaves it.  The shape moves the
     horizontal sync by 4 us (R2 46 to 50) and the vertical one by 5 rows.
@@ -246,17 +246,17 @@ orange slate.  No `SLAG`.  Still `SDIAG`.
     (they kept the screen address the last line left, at times the test's tables).  Both fixed: md5 cdc9b2f18cac70ecc5b78fe690100fd4.
   - HW-131: the TV keeps its picture.  The OSSC lost its sync again and again on the first run only, not in the next few: not yet understood.
   - HW-124 REVOLUTION is in the middle; HW-126 the cog much better; HW-127 the ball sinks off the screen as it should; HW-128 the music's level spot on
-    (ASiC's report, a little later).  Seen too: a triangle's outline flashing about the ball before its lines: the original's, ours lacks it (BOARD).
-  - The overscan pyramid (the blast): ASiC's choice, 2026-12-15: in the normal screen, 320 x 200, less risky.
+    (our report, a little later).  Seen too: a triangle's outline flashing about the ball before its lines: the original's, ours lacks it (BOARD).
+  - The overscan pyramid (the blast): our choice, 2026-12-15: in the normal screen, 320 x 200, less risky.
   - Wanted: TARGHAN, the AY tune's composer, under the music's credits (done: under FANTA); 2 to 3 s of black before the cat's eyes, for a
     scaler to lock on (done: 2.5 s, at power-on only).
 - HW-132 to HW-140 (2026-12-15) `demo.xpr` md5 22e9bb20fa5e1150238b48445cb3f18e, `welcome.xpr` md5 fede920f86b9b8d0a4f6983957c603e4,
-  `sprtop_test.cpr` md5 0bafaee036e18a8095d5cf9d91ed6047, `rlal_test.cpr` md5 cdc9b2f18cac70ecc5b78fe690100fd4 (ASiC's report):
+  `sprtop_test.cpr` md5 0bafaee036e18a8095d5cf9d91ed6047, `rlal_test.cpr` md5 cdc9b2f18cac70ecc5b78fe690100fd4 (our report):
   - HW-132 GREEN: the black at power-on, the cat's eyes seen from their first moment.  HW-133 GREEN: TARGHAN looks right.
   - HW-138 GREEN: the OSSC keeps its picture about the pyramid in the normal screen.
   - HW-134 GREEN: the star clean (sprite RAM cleared at the start of disk 2).
   - HW-135 to HW-137 GREEN: `rlal_test.cpr` "seems ok now": the line-by-line rows, the plain frames and the changes between them.
-  - HW-140: the triangle's flashes clean and in time with the music; but its top corner cut off at the window's top.  ASiC: place the
+  - HW-140: the triangle's flashes clean and in time with the music; but its top corner cut off at the window's top.  So we place the
     corner above, keeping the screen's size.
   - HW-139: neither the red bar nor the green: the ASIC shows no sprite outside the picture (konCePCja agrees).  So the corner is shown by
     making the window 24 lines taller at the top while the triangle is in, those lines black (the frame's step that keeps the syncs' times,

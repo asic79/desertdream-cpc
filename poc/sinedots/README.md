@@ -40,7 +40,7 @@ data and `cpc()`; `stitle.inc` is the part (block 1's page 16, its pictures in p
 ### The dots
 
 
-Every 2nd row and every 2nd dot (38 x 25 = 950 dots), a picture every 2 frames (25 a second; ASiC's choice,
+Every 2nd row and every 2nd dot (38 x 25 = 950 dots), a picture every 2 frames (25 a second; our choice,
 2026-12-19), the original's draw due at the picture's first tick.  `sgen.py` makes the data and `cpc()`, the model of what
 the Plus shows; `spart.inc` is the part (block 1's page 16, from page 0's `sentry` at the creature's end).
 

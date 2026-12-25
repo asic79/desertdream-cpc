@@ -1,6 +1,6 @@
 """bgen.py: the balls on the Plus (README.md, "On the Plus"): the model of what the screen shows, and the cart's data.
 
-ASiC's choice (2026-12-18, after 75%: too slow): the balls at 65% of the original's size (the centre's offset from the middle, its line's from line
+Our choice (2026-12-18, after 75%: too slow): the balls at 65% of the original's size (the centre's offset from the middle, its line's from line
 140, the radius), a picture every PER frames.  Picture n is the original's frame k = PER * n (the model frame k shows at tick
 TB + k), drawn by the Z80 into the screen n & 1 of two, mode 0: a mode-0 pixel is two of the original's (the left one, or the right
 if the left is empty); the centre's x in mode-0 pixels (even original pixels), the lines 1 to 1 (our line 0 is the original's 12).

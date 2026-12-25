@@ -12,7 +12,7 @@ import pmap  # noqa: E402  (disk 1 block 2's pages: the cart's)
 
 HERE = pathlib.Path(__file__).resolve().parent
 TEXT = None  # ASSET REMOVED: the scroller's text (Kefrens' Desert Dream; see MISSING.md)
-# (the original's "4 BITPLANES": the rate the board before runs at here, 9 a second as the box, 10 to 11 as jelly; ASiC: frame
+# (the original's "4 BITPLANES": the rate the board before runs at here, 9 a second as the box, 10 to 11 as jelly; our choice: frame
 #  rates for bitplanes, values as the Plus shows them, 2026-12-19; as wide, 88 columns)
 BEGIN, END = 3100, 4264                                 # ticks
 FIRST = 191                                             # the text's first column, in the columns counted from BEGIN's left edge

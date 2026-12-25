@@ -32,7 +32,7 @@ Each scene has a Python model (`poc/<scene>/<scene>.py`) of what the original sh
 in FS-UAE save states and checked against their RAM: copper lists word for word, bitplanes byte for byte. A second model (the
 `cpc()` of each generator) says what the Plus must show. `tools/test_<scene>.py` runs the cart in konCePCja and compares every
 frame, or every picture, with that model, byte for byte, and checks that each picture is ready before the frame that shows it.
-AceDL is the second emulator and the reference for timing, and ASiC's GX4000 is the final word.
+AceDL is the second emulator and the reference for timing, and our GX4000 is the final word.
 
 ### The CRTC's line-by-line trick (the port's copper)
 The CRTC normally reads one start address per frame. With R4 = 0 and R9 = 0 each scan line becomes a whole CRTC "frame" of
@@ -154,7 +154,7 @@ pictures a second while the pyramids are small, 8 to 12 as they fill the window,
 ### The ship far off and the melon (7605 to 8997)
 The far ship is at most 19 pixels wide, in three hardware sprites of half pixels. Its recorded pixels flickered on hardware, so
 its outline was redrawn from the mean of the recording's last 150 pictures: 265 smoothed pictures, one for each quarter pixel it
-moves, up to 50 a second. The melon was ASiC's idea: the ship as polygons (more corners for `flight.asm`) and the melon in
+moves, up to 50 a second. The melon was our idea: the ship as polygons (more corners for `flight.asm`) and the melon in
 up to 16 sprites, for the green and red the four pens don't have. The melon is a stream with one piece a tick (2 pages). The
 interrupt writes a piece a frame in at most ~3 ms between the window's end and its next start, so the melon moves at 50 Hz
 whatever the polygons cost. From the launch on everything runs a tenth slower than the recording, so that the impact lands on
@@ -214,7 +214,7 @@ every frame, with pixels changed every second tick. Each hit's flash is five fra
 
 ### The opening (ticks −92 to 53)
 Disk 1's last picture (the disk asking for disk 2) becomes disk 2's: the label changes, the shutter opens, and a grey rectangle grows
-out of the window to fill the screen, through white to purple. Timed from the video at ASiC's choice. Mode 1, three pens a line
+out of the window to fill the screen, through white to purple. Timed from the video, as we chose. Mode 1, three pens a line
 changed to the beam (as THE END's disk) and 16 sprites. Every tick's change is precompiled as writes (5 pages, ~65 KB) and done
 in the frame before, behind the beam: 5 bytes a line during the disk, the rest after.
 
@@ -245,7 +245,7 @@ more than 25 here, because the display is worked out line by line either way.
 The original makes 1800 random stars, works all 64 frames of its loop into slow RAM (345600 bytes), and draws each star again
 mirrored through the middle: up to 3600 shown ("4800" in its text). On the Z80 a live star costs a multiply, so it comes from a
 table: about 8 µs to POP an address and OR a pixel, 6 more for the mirror, 6 to clear. 3600 at 50 a second would need ~70 ms a
-frame. ASiC chose 25 a second; 1800 took 49 ms where the tune plays samples, so 1300: 650 stars and their mirrors. The table
+frame. We chose 25 a second; 1800 took 49 ms where the tune plays samples, so 1300: 650 stars and their mirrors. The table
 holds one address a star, grouped by pixel place, near/far and mirror sum, with the mirror worked out: about 68 KB (168 KB as ready
 bytes). The text bands are split screens with their edges in 11 sprites. The texts say what the Plus shows: "1300 STARS AT 25 FPS?".
 
@@ -263,11 +263,11 @@ The Amiga shows two balls with nothing drawn: each line's bitplane pointer picks
 cannot show two rows, so the Z80 draws. Each chord is code (`ld bc,nn / push bc` from the right, both pixel phases), the stack is
 the screen pointer, and the interrupts are off but for a moment each line. Each picture's clear list (what the old picture had that
 the new does not cover) is worked out in Python and stored, because the Z80 cannot afford it. Full size took ~95 ms a picture; 75%
-was still too slow. ASiC chose 65% at a picture every 5 frames (10 a second).
+was still too slow. We chose 65% at a picture every 5 frames (10 a second).
 
 ### The dot tunnel (5973 to 6742)
 The original: 83 rings of 64 dots every frame, about 5300 dots at 50 a second, three bitplanes by depth. The port draws every 3rd
-ring and every 2nd dot (about 870 bytes of dots a picture) at a picture every 3 frames, 16.7 a second (ASiC's choice). Every
+ring and every 2nd dot (about 870 bytes of dots a picture) at a picture every 3 frames, 16.7 a second (our choice). Every
 2nd ring took ~55 ms. Each of the 56 rings is generated code (24 KB, run as the lower ROM): `ld e,col / add hl,de / ld a,(hl) / or /
 ld (hl),a / push hl`, and the pushes build the wipe list. The flash runs from far to near on each drum hit of the tune, rather than
 on the original's free-running counter that drifts across the drums.
@@ -286,7 +286,7 @@ A picture every 3 frames, 16.7 a second (the original: 25).
   of the original's 120 frames. Each is made as soon as the Z80 has time, so 3 to 7 frames apart, faster as the digits shrink. The
   text unrolls line by line as in the original.
 - **Dots**: the original shows 75 rows of 50 dots in perspective on sine waves at 50 a second. The port shows every 2nd row and every
-  2nd dot, 38 x 25 = 950 dots, at 25 a second (ASiC's choice). Each row is generated code: per dot the height from the surface's
+  2nd dot, 38 x 25 = 950 dots, at 25 a second (our choice). Each row is generated code: per dot the height from the surface's
   table, the line's address from a table, the byte written whole, its address pushed for the erase. A picture takes 505 to 515 lines
   of 624.
 - **The heights**: 6400 bytes a surface, three surfaces. They are delta-coded per page and packed (4.2 KB for all three, was 19.2 KB),
@@ -336,7 +336,7 @@ in 16 sprites. The text loops as the tune does.
 - 50 pictures a second (the Amiga's rate): the bars, the wipe, the WELCOME scroller, the dot objects, the floor, the logo, the
   disk 2 opening, the cog at best, THE END, the melon and missiles (as sprites).
 - 25 a second: the curves, the wire tunnel, the starfield, SINEDOTS, the credits (as the original).
-- 16.7 or 12.5 a second (ASiC's choices, against the Amiga's 25 or 50): the dot tunnel, the creature, the "Welcome" zoom, the
+- 16.7 or 12.5 a second (our choices, against the Amiga's 25 or 50): the dot tunnel, the creature, the "Welcome" zoom, the
   discs, the rainbow cube (12.5), the ball (12.5).
 - 10 a second or under: the big balls (10, at 65%), the board (9 to 11), the KEFRENS letters (~10), and the 3D scenes where they fill
   the screen (4 to 22).

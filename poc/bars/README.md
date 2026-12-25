@@ -19,7 +19,7 @@ Tick 1218 to 2169 of subtune 3 (951 Amiga frames, 50 a second), after the WELCOM
 
 ## On the Plus
 
-ASiC's choice (2026-12-15): ready-made rows, as the Amiga does, through the CRTC's line-by-line trick; 50 pictures a second
+Our choice (2026-12-15): ready-made rows, as the Amiga does, through the CRTC's line-by-line trick; 50 pictures a second
 where it fits, every line exact, mode 0.  (Drawing was measured first: 44 % of pictures would miss even 25 a second.)
 
 - The trick (`tools/emutests/rlal_test.asm`, HW-130: it works on the GX4000): R4 = 0 and R9 = 0 from line 0 to 255, so that each

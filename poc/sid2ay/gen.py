@@ -18,7 +18,7 @@ SID, MOD = ROOT / "amiga/music/Desert_Dream.sid", ROOT / "amiga/music/dsrtdrm3.m
 SECTIONS = [0, 1209, 2409, 4815, 6005, 7200, 9231, 11520]
 PLAIN3 = range(7160, 9231), range(11520, 99999)     # S6 and S8: the buzz covers the melody (HW-18); S6 from 7160, not 7200:
                                                     # the 40 buzz frames before it came in at full scale after the bass's swell
-                                                    # and then dropped to the square (the rotozoom, ASiC, 2026-12-21)
+                                                    # and then dropped to the square (the rotozoom, heard 2026-12-21)
 # disk 2's ticks where scenes copy the drum volumes themselves, timed (bars, wipe, starfield, logo: music.inc's BARSDMA): the samples
 # played there stay one volume a byte, the rest are packed two to a byte (pack.py's raw)
 RAW3 = [(0, 4800), (10700, 11800)]

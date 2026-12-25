@@ -12,7 +12,7 @@ strip turns blue on its 24th picture by a pen, not by drawing; strip 2 by a fill
 Each picture as Z80 code that PUSHes the bytes that differ from the picture two before (the other screen's), the interrupts off
 at most 160 us at a time.  Measured: the slowest picture 11.7 ms (fits a frame with the tune), but **205,619 bytes** of code,
 13 cart pages.  The final cart's room for all of disk 2's scenes is ~250 to 310 KB, of which the bars and the stars already take
-208 KB (`docs/SCENES.md`, "Room for disk 2"): too big.  ASiC chose live drawing over it.
+208 KB (`docs/SCENES.md`, "Room for disk 2"): too big.  We chose live drawing over it.
 
     stored_gen.py OUT            (set PAGES wider to see it all: it stops at block 2's 8 free pages)
 
@@ -28,5 +28,5 @@ the edge bytes from tables.  The band's edges are stored as one-bit steps (2.9 K
 - `live_kernel_draft.asm`: the kernel, unfinished.  Counted instruction by instruction, a line costs ~130 to 170 us, so a
   picture ~46 to 61 ms: 25 a second (33 ms free) cannot fit; 16.7 (50 ms) is at the edge; 12.5 (66 ms) would.
 
-ASiC's choice then (2026-12-16): live at 25 a second, 16.7 if 25 cannot hold; on the estimate above, they asked for the
+Our choice then (2026-12-16): live at 25 a second, 16.7 if 25 cannot hold; on the estimate above, we went for the
 CRTC and rasters instead.

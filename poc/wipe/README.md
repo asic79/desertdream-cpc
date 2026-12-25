@@ -27,7 +27,7 @@ the Z80 follows; it simulates what the CRTC shows and checks it against `wipe.py
 ### The kernel's data (`rgen.py`, 2026-12-17)
 
 `rgen.py` turns each picture into what the line loops read, and simulates exactly what they write and the CRTC shows: all 100
-pictures equal the model.  About 7 KB in all (ASiC: the CRTC way is to keep memory low; stored tip lines had made 27 KB).
+pictures equal the model.  About 7 KB in all (we chose the CRTC way to keep memory low; stored tip lines had made 27 KB).
 - Runs of one kind are segments: E and EB (no work), LT and RT (one edge's counter), S0 (68 lines in all, too short for a
   counter: 2 bytes a line).
 - Tip lines (T): one code byte a line, each a routine that knows its line's exact change - XL // 8's step, the new scroll, how

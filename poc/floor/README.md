@@ -15,7 +15,7 @@ Checked: state 5's copper list, all 279 lines, and the next frame's start, equal
 points, 94% of the pixels at the best) gives the time: frame k at tick 11106 + k, the first at 10792, the last at about
 11455; then the KEFRENS logo.
 
-## On the Plus (option A, ASiC's choice, 2026-12-19)
+## On the Plus (option A, our choice, 2026-12-19)
 
 `fgen.py` makes the tables and checks the Z80's way (`walk`) against the model (`cpc`) in every frame; `fpart.inc` is the
 code, in block 1's page 11 (its free room) with its tables in page 21's, from SINEDOTS's end (10785).

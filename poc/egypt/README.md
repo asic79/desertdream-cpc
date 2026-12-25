@@ -45,7 +45,7 @@ shots: `docs/SCENES.md`).  `tools/build_part1.sh` -> `build/part1.xpr`, the open
   last 150 pictures each enlarged by its distance: 265 smoothed pictures, one for each quarter of a
   line or pixel it moves, up to 50 a second.  One is made ready in three sprites not seen, and
   shown right after a frame's interrupt.
-- The melon's four views (8201 to 8997; `melon.py` the model, `melon.asm` the Z80), ASiC's idea:
+- The melon's four views (8201 to 8997; `melon.py` the model, `melon.asm` the Z80), our idea:
   polygons for the ship, sprites for the melon, for the green and red that the four pens do not have.
   - The ship on which it sits, and later its side, are more corners and faces for `flight.asm`
     (assembled a second time, with MELON: page 6, the same code in the RAM), behind it the same
@@ -71,7 +71,7 @@ shots: `docs/SCENES.md`).  `tools/build_part1.sh` -> `build/part1.xpr`, the open
   standard screen, 320 x 200; the original has its window of 160 lines.  Five rings, a pen each, in mode 0; the pyramid's edges with their golden rim
   in 16 sprites of mode 1 pixels.  Each colour is faded by itself.
   - It was over the whole screen (384 x 272) until HW-123: the change of shape moved the syncs, and the OSSC lost its picture going in and
-    coming out.  ASiC's choice: the standard screen, less risky.  The picture is where the overscan's was, less 32 pixels at each side
+    coming out.  We chose the standard screen, less risky.  The picture is where the overscan's was, less 32 pixels at each side
     and 40 lines above; the ground (black) from line 160 on, as the original's window ends.
   - The screen at 0xC000; the sprites' pixels are unpacked there first, while all is white.
   - From line 160 on all is pen 0: there the frame's interrupt changes colours, and the music the mode for a while.

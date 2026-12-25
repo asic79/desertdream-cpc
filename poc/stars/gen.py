@@ -19,8 +19,8 @@ sys.path.insert(0, str(HERE.parent / "cart"))
 import pmap  # noqa: E402
 
 T0 = 2370                       # the tick of the original's draw 0 (its first stars show at 2373, draw 1)
-NMAX = 325                      # entries: 650 stars and their 650 mirrors (ASiC's 1300, 2026-12-16: 1800 left no time where the tune plays samples)
-NCUBE = 25                      # the rainbow cube's part (pictures from SPCUBE): 100 stars with their mirrors (ASiC, 2026-12-17;
+NMAX = 325                      # entries: 650 stars and their 650 mirrors (our 1300, 2026-12-16: 1800 left no time where the tune plays samples)
+NCUBE = 25                      # the rainbow cube's part (pictures from SPCUBE): 100 stars with their mirrors (our choice, 2026-12-17;
 TEND = 4844                     # the original's 256 pairs, one fewer a frame from 4616, never below 28 by TEND, poc/rainbow)
 Y0 = 12                         # the original's first line shown
 VTOP = 0x1C + Y0                # the copper's line of our line 0

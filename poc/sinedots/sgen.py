@@ -1,5 +1,5 @@
 """sgen.py OUT: SINEDOTS 3D's dots for welcome.xpr (block 1), from sinedots.py's model: every 2nd row and dot (38 x 25), mode 1, a
-picture every 2 frames (25 a second; ASiC's choice, 2026-12-19), the original's draw due at the picture's first tick.
+picture every 2 frames (25 a second; our choice, 2026-12-19), the original's draw due at the picture's first tick.
 
 What the Plus shows (cpc(n)): row k (even) of draw n, its dots j (even), at line y + YOFF and pixel x + XOFF; pen 3 the near
 band, 2 the middle, 1 the far, drawn far first and written whole (a byte two dots share shows the nearer's).  The wave row

@@ -31,7 +31,7 @@ HIDDEN  equ 300                         ; a sprite's Y below the screen
         ; SDIAG (ASFLAGS=-DSDIAG, a hardware test's build): stars.asm, kernel.inc: the step the starfield reached, shown after a restart
 SDIAGM  equ 0x87F8                      ; (its marker: "DSRT", the step; RAM nothing else uses)
         ifdef SLAGT                     ; (SLAGT, a test build's: stars.asm's SLAG, the border red while the stars' picture is late;
-        ifndef SMEAS                    ; not the demo: AceDL showed it to ASiC, 2026-12-20.  SMEAS: the border as the frame's
+        ifndef SMEAS                    ; not the demo: AceDL showed it to us, 2026-12-20.  SMEAS: the border as the frame's
         define SLAG                     ; timeline instead)
         endif
         endif
